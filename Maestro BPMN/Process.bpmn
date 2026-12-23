@@ -372,7 +372,7 @@
       <bpmn:text>Classify deduction or short-pay exceptions and determine whether human review is required.</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Text_EDI820">
-      <bpmn:text>Receive EDI 820 payment and remittance files as an alternate input source.</bpmn:text>
+      <bpmn:text>Receive EDI 820 payment and remittance files as an alternate input source..</bpmn:text>
     </bpmn:textAnnotation>
     <bpmn:textAnnotation id="Text_h3KQQ6">
       <bpmn:text>SAP Open AR
