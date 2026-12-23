@@ -1,0 +1,104 @@
+name: Development workflow
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  CLI_VERSION:      '1.205.0'
+  NODE_VERSION:     '22'
+  OUTPUT_DIR:       '/TEMP/OUTPUT'
+  PROJECT_NAME: My_Project_Name
+  ORCH_CLIENT_ID: ${{ secrets.APP_ID }} #create in repository
+  ORCH_SECRET: ${{ secrets.APP_SECRET }} #create in repository
+  TENANT_NAME:      'SagarSable'
+  AUTHORITY_URL:     'https://staging.uipath.com'
+
+jobs:
+  build:
+    runs-on:  windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Cache npm global (@uipath/cli)
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm-global/lib/node_modules
+          key:  uip-${{ env.CLI_VERSION }}-${{ runner.os }}
+
+      - name: Install UiPath CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.npm-global"
+          npm config set prefix "$HOME/.npm-global"
+          echo "$HOME/.npm-global/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.npm-global/bin:$PATH"
+          if ! command -v uip >/dev/null; then
+            npm install -g "@uipath/cli@${CLI_VERSION}"
+          fi
+          uip --version
+
+      - name: Print runner IPs
+        shell: pwsh
+        run: |
+         Write-Host "Public IP:"
+         Invoke-RestMethod https://api.ipify.org
+         Write-Host "`nPrivate IP:"
+         Get-NetIPAddress -AddressFamily IPv4 |
+         Where-Object { $_.IPAddress -ne "127.0.0.1" } |
+         Select-Object InterfaceAlias, IPAddress |
+         Format-Table -AutoSize
+
+      - name: Login
+        shell: bash
+        run: |
+          uip login --client-id "${{ env.ORCH_CLIENT_ID }}" --client-secret "${{ env.ORCH_SECRET }}" --tenant "${{ env.TENANT_NAME }}" --authority "${{ env.AUTHORITY_URL }}"
+      
+      - name: Compute next version
+        id: version
+        shell: pwsh
+        run: |
+          $packageId = (Get-Content "${{ github.workspace }}\project.json" -Raw | ConvertFrom-Json).name
+          $feedArgs = @()
+          $raw = uip or packages versions $packageId @feedArgs --output json
+          $result = $raw | ConvertFrom-Json
+          # Stable versions only, sorted numerically (not as strings, so 1.0.10 > 1.0.9)
+          $latest = $result.Data |
+            ForEach-Object { $_.Version } |
+            Where-Object { $_ -match '^\d+\.\d+\.\d+$' } |
+            Sort-Object { [version]$_ } |
+            Select-Object -Last 1
+          if (-not $latest) {
+            Write-Host "No published versionng at 1.0.0"
+            $next = '1.0.0'
+          } else {
+            $v = [version]$latest
+            $next = "$($v.Major).$($v.Minor).$($v.Build + 1)"
+            Write-Host "Latest $packageId inking $next"
+          }
+          "next=$next" >> $env:GITHUB_OUTPUT
+      
+      - name: Pack RPA
+        id: pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUTPUT_DIR"
+          echo "$OUTPUT_DIR"
+          echo "${{ github.workspace }}"
+          result=$(uip rpa pack "${{ github.workspace }}" "$OUTPUT_DIR" --output json --skip-analyze --package-version "${{ steps.version.outputs.next }}")
+          echo "$result"
+          pkg=$(echo "$result" | jq -r '.Data.PackagePath')
+          echo "package=$pkg" >> "$GITHUB_OUTPUT"
+
+      - name: publish
+        shell: bash
+        run: |
+          uip rpa publish "${{ steps.pack.outputs.package }}"
