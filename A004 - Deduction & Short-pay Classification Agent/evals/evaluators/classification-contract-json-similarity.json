@@ -1,0 +1,11 @@
+{
+  "fileName": "classification-contract-json-similarity.json",
+  "id": "7ad82c6c-4bde-4c31-87cb-2978e88445d9",
+  "name": "Classification Contract JSON Similarity",
+  "description": "A deterministic evaluator that compares the key classification and clearing-contract fields.",
+  "category": 0,
+  "type": 6,
+  "targetOutputKey": "*",
+  "createdAt": "2026-10-05T14:45:00.000Z",
+  "updatedAt": "2026-10-05T14:45:00.000Z"
+}

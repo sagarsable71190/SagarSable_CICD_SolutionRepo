@@ -1,0 +1,12 @@
+{
+  "ProjectAppMetadata": {
+    "PaymentExceptionReviewPage_Approve_click.xaml": {
+      "AppFormId": "id14e4ae2075d94ca4b3919202917efd31",
+      "IsAppQueryBuilder": null
+    },
+    "PaymentExceptionReviewPage_Reject_click.xaml": {
+      "AppFormId": "id14e4ae2075d94ca4b3919202917efd31",
+      "IsAppQueryBuilder": null
+    }
+  }
+}

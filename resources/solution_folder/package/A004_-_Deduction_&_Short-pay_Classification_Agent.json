@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "A004 - Deduction \u0026 Short-pay Classification Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "fb864c62-4a64-4136-be59-fd30b1650a95",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "A004 - Deduction \u0026 Short-pay Classification Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "26779211-b082-4597-ae25-ecffa13beb81"
+  }
+}

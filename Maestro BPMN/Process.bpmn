@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="x-uipath-initial-diagram" targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="fa1f4a41">
+  <bpmn:process id="Process_1" name="Process" isExecutable="false">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:input id="vEblFe7Nw" name="documentPath" type="string" elementId="Event_start" default="" />
+        <uipath:inputOutput id="error" name="Error" type="jsonSchema" elementId="Activity_6x6vG2"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="classification" name="classification" type="string" elementId="Activity_6x6vG2" />
+        <uipath:inputOutput id="deductionLines" name="deductionLines" type="jsonSchema" elementId="Activity_6x6vG2"><![CDATA[{"type":"array","items":{"type":"object","properties":{"invoiceNumber":{"type":"string"},"amount":{"type":"number"},"reasonCode":{"type":"string"},"evidence":{"type":"string"}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="recommendedAction" name="recommendedAction" type="string" elementId="Activity_6x6vG2" />
+        <uipath:inputOutput id="requiresHumanReview" name="requiresHumanReview" type="boolean" elementId="Activity_6x6vG2" />
+        <uipath:inputOutput id="confidence" name="confidence" type="number" elementId="Activity_6x6vG2" />
+        <uipath:inputOutput id="rationale" name="rationale" type="string" elementId="Activity_6x6vG2" />
+        <uipath:inputOutput id="error2" name="Error" type="jsonSchema" elementId="Activity_6SjI50"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="documentType" name="documentType" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="payerName" name="payerName" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="customerAccountRaw" name="customerAccountRaw" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="paymentReference" name="paymentReference" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="paymentDateRaw" name="paymentDateRaw" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="totalPaidRaw" name="totalPaidRaw" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="currency" name="currency" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="remittanceNotes" name="remittanceNotes" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="invoiceLines" name="invoiceLines" type="jsonSchema" elementId="Activity_6SjI50"><![CDATA[{"type":"array","items":{"type":"object","properties":{"invoiceRef":{"type":"string"},"invoiceDateRaw":{"type":"string"},"grossAmountRaw":{"type":"string"},"deductionRaw":{"type":"string"},"netPaidRaw":{"type":"string"},"remark":{"type":"string"}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="bankCreditFound" name="bankCreditFound" type="boolean" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="bankReference" name="bankReference" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="bankDateRaw" name="bankDateRaw" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="bankAmountRaw" name="bankAmountRaw" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="bankDescription" name="bankDescription" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="extractionConfidence" name="extractionConfidence" type="number" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="extractionIssues" name="extractionIssues" type="string" elementId="Activity_6SjI50" />
+        <uipath:inputOutput id="error3" name="Error" type="jsonSchema" elementId="Activity_epec9o"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="paymentId" name="paymentId" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="customerId" name="customerId" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="customerName" name="customerName" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="paymentAmount" name="paymentAmount" type="number" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="paymentDate" name="paymentDate" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="currency2" name="currency" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="remittanceNotes2" name="remittanceNotes" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="remittedInvoices" name="remittedInvoices" type="jsonSchema" elementId="Activity_epec9o"><![CDATA[{"type":"array","items":{"type":"object","properties":{"invoiceNumber":{"type":"string"},"invoiceDate":{"type":"string"},"grossAmount":{"type":"number"},"deductionAmount":{"type":"number"},"netPaidAmount":{"type":"number"},"amountsMissing":{"type":"boolean"},"remark":{"type":"string"}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="remittanceLineTotal" name="remittanceLineTotal" type="number" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="bankReference2" name="bankReference" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="bankAmount" name="bankAmount" type="number" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="bankAmountMatches" name="bankAmountMatches" type="boolean" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="normalizationStatus" name="normalizationStatus" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="normalizationIssues" name="normalizationIssues" type="string" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="dataQualityScore" name="dataQualityScore" type="number" elementId="Activity_epec9o" />
+        <uipath:inputOutput id="error4" name="Error" type="jsonSchema" elementId="Activity_cgVWlo"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="matchStatus" name="matchStatus" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="paymentId2" name="paymentId" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="customerId2" name="customerId" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="customerName2" name="customerName" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="paymentAmount2" name="paymentAmount" type="number" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="paymentDate2" name="paymentDate" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="remittanceNotes3" name="remittanceNotes" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="matchedInvoices" name="matchedInvoices" type="jsonSchema" elementId="Activity_cgVWlo"><![CDATA[{"type":"array","items":{"type":"object","properties":{"invoiceNumber":{"type":"string"},"invoiceDate":{"type":"string"},"openAmount":{"type":"number"},"paymentTerms":{"type":"string"},"remittedAmount":{"type":"number"}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="totalOpenAmount" name="totalOpenAmount" type="number" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="varianceAmount" name="varianceAmount" type="number" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="matchConfidence" name="matchConfidence" type="number" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="matchMethod" name="matchMethod" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="unmatchedReferences" name="unmatchedReferences" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="bankReference3" name="bankReference" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="matchRationale" name="matchRationale" type="string" elementId="Activity_cgVWlo" />
+        <uipath:inputOutput id="error6" name="Error" type="jsonSchema" elementId="Activity_A1y0nG"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="reviewerReasonCode" name="ReviewerReasonCode" type="string" elementId="Activity_A1y0nG" />
+        <uipath:inputOutput id="approvedDeductionAmount" name="ApprovedDeductionAmount" type="number" elementId="Activity_A1y0nG" />
+        <uipath:inputOutput id="reviewerComment" name="ReviewerComment" type="string" elementId="Activity_A1y0nG" />
+        <uipath:inputOutput id="action" name="Action" type="string" elementId="Activity_A1y0nG" />
+        <uipath:inputOutput id="hitlTask" name="hitlTask" type="jsonSchema" elementId="Activity_A1y0nG"><![CDATA[{"type":"object","displayName":"All Task Properties","properties":{"Id":{"type":"integer","description":"Task identifier"},"Key":{"type":"string","description":"Unique task identifier (UUID)"},"Title":{"type":"string","description":"Task title"},"Status":{"type":"string","description":"Task status: Unassigned, Pending, or Completed"},"Action":{"type":"string","description":"Action taken on the task"},"ActionLabel":{"type":"string","description":"Action display label"},"Priority":{"type":"string","description":"Task priority: Low, Medium, High, or Critical"},"Type":{"type":"string","description":"Task type (e.g. FormTask, AppTask, QuickFormTask)"},"Data":{"type":"object","description":"Task form field values"},"CompletedByUser":{"type":"object","description":"User who completed the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUser":{"type":"object","description":"User currently assigned to the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUserId":{"type":"integer","description":"ID of the assigned user"},"TaskAssignmentCriteria":{"type":"string","description":"Assignment criteria: SingleUser, Workload, AllUsers, RoundRobin, or Hierarchy"},"TaskAssignees":{"type":"array","description":"List of users assigned to the task","items":{"type":"object","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}}},"CompletionTime":{"type":"string","description":"Task completion timestamp"},"CreationTime":{"type":"string","description":"Task creation timestamp"},"LastModificationTime":{"type":"string","description":"Last modification timestamp"},"LastAssignedTime":{"type":"string","description":"Last assignment timestamp"},"OrganizationUnitId":{"type":"integer","description":"Folder/organization unit ID"},"OrganizationUnitFullyQualifiedName":{"type":"string","description":"Fully qualified folder name"},"ParentOperationId":{"type":"string","description":"Operation ID that created this task"},"CreatorJobKey":{"type":"string","description":"Key of the job that created this task (UUID)"},"ExternalTag":{"type":"string","description":"External system identifier"},"ProcessingTime":{"type":"integer","description":"Time spent in assigned state"},"WaitJobState":{"type":"string","description":"State of the waiting job"},"WaitJobKey":{"type":"string","description":"Key of the waiting job (UUID)"},"TaskSchemaKey":{"type":"string","description":"Schema key for QuickFormTask (UUID)"},"IsDeleted":{"type":"boolean"},"IsCurrentUserInAllUserAssignedGroup":{"type":"boolean"},"CreatorUserId":{"type":"integer","description":"ID of the user who created the task"},"LastModifierUserId":{"type":"integer","description":"ID of the last user to modify the task"},"DeleterUserId":{"type":"integer"},"DeletionTime":{"type":"string"},"Tags":{"type":"array","description":"Tags associated to the task","items":{"type":"object","properties":{"Name":{"type":"string"},"DisplayName":{"type":"string"},"Value":{"type":"string"},"DisplayValue":{"type":"string"}}}},"TaskDefinitionPropertiesId":{"type":"integer","description":"Task definition properties ID"},"AppTasksMetadata":{"type":"object","description":"App task metadata","properties":{"Id":{"type":"integer"},"AppId":{"type":"string","description":"Associated App ID"},"AppVersion":{"type":"integer","description":"Associated App version"},"AppProcessKey":{"type":"string","description":"App process key (UUID)"},"FolderKey":{"type":"string","description":"Folder key (UUID)"},"Runtime":{"type":"string","description":"Serverless or Unattended"},"AppType":{"type":"string","description":"Custom or Dynamic"},"CreationTime":{"type":"string"},"CreatorUserId":{"type":"integer"},"CreatorUserKey":{"type":"string","description":"Creator user key (UUID)"}}},"TaskSlaDetails":{"type":"array","description":"Task SLA details","items":{"type":"object","properties":{"ExpiryTime":{"type":"string","description":"SLA expiry timestamp"},"StartCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"EndCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"Status":{"type":"string","description":"OverdueLater, OverdueSoon, Overdue, or CompletedInTime"}}}},"TaskSource":{"type":"object","description":"Task source information","properties":{"SourceName":{"type":"string","description":"Agent, Workflow, Maestro, CaseManagement, or Default"},"SourceId":{"type":"string"},"JobId":{"type":"string"}}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error5" name="Error" type="jsonSchema" elementId="Activity_O4ATGM"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="outDocumentContent" name="out_DocumentContent" type="string" elementId="Activity_O4ATGM" />
+        <uipath:inputOutput id="outOpenArData" name="out_OpenARData" type="string" elementId="Activity_O4ATGM" />
+        <uipath:inputOutput id="outBankStatementContent" name="out_BankStatementContent" type="string" elementId="Activity_O4ATGM" />
+        <uipath:inputOutput id="documentPath" name="documentPath" type="string" elementId="Event_start" />
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="b2y7WXNsm" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="A004 - Deduction &#38; Short-pay Classification Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bFC9eWdOx" name="name" type="string" default="A004 - Deduction &#38; Short-pay Classification Agent" resource="process" resourceSubType="Agent" resourceKey="A004 - Deduction &#38; Short-pay Classification Agent" propertyAttribute="name" />
+        <uipath:binding id="bkmSr7uVH" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="A001 - Ingestion &#38; Extraction Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bjIIf3ly6" name="name" type="string" default="A001 - Ingestion &#38; Extraction Agent" resource="process" resourceSubType="Agent" resourceKey="A001 - Ingestion &#38; Extraction Agent" propertyAttribute="name" />
+        <uipath:binding id="bMxONhUYg" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="A002 - Normalization Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bh0KNo6J7" name="name" type="string" default="A002 - Normalization Agent" resource="process" resourceSubType="Agent" resourceKey="A002 - Normalization Agent" propertyAttribute="name" />
+        <uipath:binding id="bmWIuQNWN" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="A003 - Multi-reference Matching Agent" propertyAttribute="folderPath" />
+        <uipath:binding id="bB6Fk9r3p" name="name" type="string" default="A003 - Multi-reference Matching Agent" resource="process" resourceSubType="Agent" resourceKey="A003 - Multi-reference Matching Agent" propertyAttribute="name" />
+        <uipath:binding id="bmw3J8B9G" name="folderPath" type="string" resource="process" resourceKey="R001 - Remittance Data Extraction" propertyAttribute="folderPath" />
+        <uipath:binding id="bCXlqSAwI" name="name" type="string" default="R001 - Remittance Data Extraction" resource="process" resourceKey="R001 - Remittance Data Extraction" propertyAttribute="name" />
+        <uipath:binding id="bzQSdKlS2" name="folderPath" type="string" resource="app" resourceKey="EscalationApp" propertyAttribute="folderPath" />
+        <uipath:binding id="bVNL7wO2C" name="name" type="string" default="EscalationApp" resource="app" resourceKey="EscalationApp" propertyAttribute="name" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="21" />
+      <uipath:intsvcActivityConfig version="v2" />
+    </bpmn:extensionElements>
+    <bpmn:serviceTask id="Activity_6SjI50" name="A001 - Ingestion &#38;&#10;Extraction agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bjIIf3ly6" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bkmSr7uVH" />
+            <uipath:input name="_label" type="string" value="A001 - Ingestion &#38; Extraction Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"sourceType":{"type":"string"},"documentContent":{"type":"string"},"bankStatementContent":{"type":"string"}},"required":["sourceType","documentContent","bankStatementContent"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"sourceType":"=js:\"REMITTANCE_PDF\"","documentContent":"=js:vars.outDocumentContent","bankStatementContent":"=js:vars.outBankStatementContent"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error2" />
+          <uipath:output name="documentType" type="string" source="=documentType" var="documentType" />
+          <uipath:output name="payerName" type="string" source="=payerName" var="payerName" />
+          <uipath:output name="customerAccountRaw" type="string" source="=customerAccountRaw" var="customerAccountRaw" />
+          <uipath:output name="paymentReference" type="string" source="=paymentReference" var="paymentReference" />
+          <uipath:output name="paymentDateRaw" type="string" source="=paymentDateRaw" var="paymentDateRaw" />
+          <uipath:output name="totalPaidRaw" type="string" source="=totalPaidRaw" var="totalPaidRaw" />
+          <uipath:output name="currency" type="string" source="=currency" var="currency" />
+          <uipath:output name="remittanceNotes" type="string" source="=remittanceNotes" var="remittanceNotes" />
+          <uipath:output name="invoiceLines" type="jsonSchema" subType="object" source="=invoiceLines" var="invoiceLines" />
+          <uipath:output name="bankCreditFound" type="boolean" source="=bankCreditFound" var="bankCreditFound" />
+          <uipath:output name="bankReference" type="string" source="=bankReference" var="bankReference" />
+          <uipath:output name="bankDateRaw" type="string" source="=bankDateRaw" var="bankDateRaw" />
+          <uipath:output name="bankAmountRaw" type="string" source="=bankAmountRaw" var="bankAmountRaw" />
+          <uipath:output name="bankDescription" type="string" source="=bankDescription" var="bankDescription" />
+          <uipath:output name="extractionConfidence" type="number" source="=extractionConfidence" var="extractionConfidence" />
+          <uipath:output name="extractionIssues" type="string" source="=extractionIssues" var="extractionIssues" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_b8pXm2</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_6SjI50-Activity_epec9o</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_6x6vG2" name="A004 - Deduction &#38; short-pay&#10;classification agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bFC9eWdOx" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b2y7WXNsm" />
+            <uipath:input name="_label" type="string" value="A004 - Deduction &#38; Short-pay Classification Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"paymentId":{"type":"string"},"customerId":{"type":"string"},"customerName":{"type":"string"},"paymentAmount":{"type":"number"},"paymentDate":{"type":"string"},"remittanceNotes":{"type":"string"},"matchedInvoices":{"type":"array","items":{"type":"object"}},"varianceAmount":{"type":"number"},"matchConfidence":{"type":"number"}},"required":["paymentId","paymentAmount","matchedInvoices","varianceAmount"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"paymentId":"=js:vars.paymentId2","customerId":"=js:vars.customerId2","customerName":"=js:vars.customerName2","paymentAmount":"=js:vars.paymentAmount2","paymentDate":"=js:vars.paymentDate2","remittanceNotes":"=js:vars.remittanceNotes3","matchedInvoices":"=js:vars.matchedInvoices","varianceAmount":"=js:vars.varianceAmount","matchConfidence":"=js:vars.matchConfidence"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error" />
+          <uipath:output name="classification" type="string" source="=classification" var="classification" />
+          <uipath:output name="deductionLines" type="jsonSchema" subType="object" source="=deductionLines" var="deductionLines" />
+          <uipath:output name="recommendedAction" type="string" source="=recommendedAction" var="recommendedAction" />
+          <uipath:output name="requiresHumanReview" type="boolean" source="=requiresHumanReview" var="requiresHumanReview" />
+          <uipath:output name="confidence" type="number" source="=confidence" var="confidence" />
+          <uipath:output name="rationale" type="string" source="=rationale" var="rationale" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_u0mECy</bpmn:incoming>
+      <bpmn:incoming>edge_uxD6kK</bpmn:incoming>
+      <bpmn:outgoing>edge_F4Flqv</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Activity_A1y0nG" name="Action app (placeholder)">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">action</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bVNL7wO2C" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bzQSdKlS2" />
+            <uipath:input name="_label" type="string" value="EscalationApp" />
+            <uipath:input name="taskTitle" type="string" value="HITL" required="true" />
+            <uipath:input name="assignmentCriteria" type="string" value="SingleUser" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="customAssignees" type="string" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="actionCatalogFolderPath" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"PaymentId":{"type":"string"},"CustomerName":{"type":"string"},"PaymentAmount":{"type":"number"},"VarianceAmount":{"type":"number"},"ExceptionSource":{"type":"string"},"AiClassification":{"type":"string"},"AiRecommendation":{"type":"string"},"AiRationale":{"type":"string"},"MatchedInvoicesSummary":{"type":"string"}},"required":["PaymentId","CustomerName","PaymentAmount","VarianceAmount","ExceptionSource","AiClassification","AiRecommendation","AiRationale","MatchedInvoicesSummary"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"PaymentId":"=js:vars.paymentId2","CustomerName":"=js:vars.customerName2","PaymentAmount":"=js:vars.paymentAmount2","VarianceAmount":"=js:vars.varianceAmount","ExceptionSource":"=js:\"DEDUCTION\"","AiClassification":"=js:vars.classification","AiRecommendation":"=js:vars.recommendedAction","AiRationale":"=js:vars.rationale","MatchedInvoicesSummary":"=js:vars.matchedInvoices"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error6" />
+          <uipath:output name="ReviewerReasonCode" type="string" source="=ReviewerReasonCode" var="reviewerReasonCode" />
+          <uipath:output name="ApprovedDeductionAmount" type="number" source="=ApprovedDeductionAmount" var="approvedDeductionAmount" />
+          <uipath:output name="ReviewerComment" type="string" source="=ReviewerComment" var="reviewerComment" />
+          <uipath:output name="Action" type="string" source="=Action" var="action" options="[{&#34;value&#34;:&#34;Approve&#34;,&#34;label&#34;:&#34;Approve&#34;},{&#34;value&#34;:&#34;Reject&#34;,&#34;label&#34;:&#34;Reject&#34;}]" />
+          <uipath:output name="hitlTask" type="jsonSchema" source="=hitlTask" var="hitlTask" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_ArJ4nL</bpmn:incoming>
+      <bpmn:incoming>edge_myOpfQ</bpmn:incoming>
+      <bpmn:outgoing>edge_me1e9U</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_cgVWlo" name="A003 - Multi-reference&#10;matching agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bB6Fk9r3p" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bmWIuQNWN" />
+            <uipath:input name="_label" type="string" value="A003 - Multi-reference Matching Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"paymentId":{"type":"string"},"customerId":{"type":"string"},"customerName":{"type":"string"},"paymentAmount":{"type":"number"},"paymentDate":{"type":"string"},"currency":{"type":"string"},"remittanceNotes":{"type":"string"},"remittedInvoices":{"type":"array","items":{"type":"object"}},"remittanceLineTotal":{"type":"number"},"bankReference":{"type":"string"},"bankAmount":{"type":"number"},"bankAmountMatches":{"type":"boolean"},"normalizationStatus":{"type":"string"},"normalizationIssues":{"type":"string"},"dataQualityScore":{"type":"number"},"openARData":{"type":"string"}},"required":["paymentId","customerId","customerName","paymentAmount","paymentDate","currency","remittanceNotes","remittedInvoices","remittanceLineTotal","bankReference","bankAmount","bankAmountMatches","normalizationStatus","normalizationIssues","dataQualityScore","openARData"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"paymentId":"=js:vars.paymentId","customerId":"=js:vars.customerId","customerName":"=js:vars.customerName","paymentAmount":"=js:vars.paymentAmount","paymentDate":"=js:vars.paymentDate","currency":"=js:vars.currency2","remittanceNotes":"=js:vars.remittanceNotes2","remittedInvoices":"=js:vars.remittedInvoices","remittanceLineTotal":"=js:vars.remittanceLineTotal","bankReference":"=js:vars.bankReference2","bankAmount":"=js:vars.bankAmount","bankAmountMatches":"=js:vars.bankAmountMatches","normalizationStatus":"=js:vars.normalizationStatus","normalizationIssues":"=js:vars.normalizationIssues","dataQualityScore":"=js:vars.dataQualityScore","openARData":"=js:vars.outOpenArData"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error4" />
+          <uipath:output name="matchStatus" type="string" source="=matchStatus" var="matchStatus" />
+          <uipath:output name="paymentId" type="string" source="=paymentId" var="paymentId2" />
+          <uipath:output name="customerId" type="string" source="=customerId" var="customerId2" />
+          <uipath:output name="customerName" type="string" source="=customerName" var="customerName2" />
+          <uipath:output name="paymentAmount" type="number" source="=paymentAmount" var="paymentAmount2" />
+          <uipath:output name="paymentDate" type="string" source="=paymentDate" var="paymentDate2" />
+          <uipath:output name="remittanceNotes" type="string" source="=remittanceNotes" var="remittanceNotes3" />
+          <uipath:output name="matchedInvoices" type="jsonSchema" subType="object" source="=matchedInvoices" var="matchedInvoices" />
+          <uipath:output name="totalOpenAmount" type="number" source="=totalOpenAmount" var="totalOpenAmount" />
+          <uipath:output name="varianceAmount" type="number" source="=varianceAmount" var="varianceAmount" />
+          <uipath:output name="matchConfidence" type="number" source="=matchConfidence" var="matchConfidence" />
+          <uipath:output name="matchMethod" type="string" source="=matchMethod" var="matchMethod" />
+          <uipath:output name="unmatchedReferences" type="string" source="=unmatchedReferences" var="unmatchedReferences" />
+          <uipath:output name="bankReference" type="string" source="=bankReference" var="bankReference3" />
+          <uipath:output name="matchRationale" type="string" source="=matchRationale" var="matchRationale" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_epec9o-Activity_cgVWlo</bpmn:incoming>
+      <bpmn:incoming>edge_eFl4Rw</bpmn:incoming>
+      <bpmn:outgoing>edge_cGafTO</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Activity_D8S8mX" name="SAP Open AR&#10;(BAPIs via Integration Service)">
+      <bpmn:outgoing>edge_UJfiVy</bpmn:outgoing>
+      <bpmn:outgoing>edge_eFl4Rw</bpmn:outgoing>
+      <bpmn:outgoing>edge_u0mECy</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Activity_epec9o" name="A002 - Normalization&#10;agent">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">agent</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bh0KNo6J7" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bMxONhUYg" />
+            <uipath:input name="_label" type="string" value="A002 - Normalization Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"documentType":{"type":"string"},"payerName":{"type":"string"},"customerAccountRaw":{"type":"string"},"paymentReference":{"type":"string"},"paymentDateRaw":{"type":"string"},"totalPaidRaw":{"type":"string"},"currency":{"type":"string"},"remittanceNotes":{"type":"string"},"invoiceLines":{"type":"array","items":{"type":"object"}},"bankCreditFound":{"type":"boolean"},"bankReference":{"type":"string"},"bankDateRaw":{"type":"string"},"bankAmountRaw":{"type":"string"},"bankDescription":{"type":"string"},"extractionConfidence":{"type":"number"},"extractionIssues":{"type":"string"}},"required":["documentType","payerName","customerAccountRaw","paymentReference","paymentDateRaw","totalPaidRaw","currency","remittanceNotes","invoiceLines","bankCreditFound","bankReference","bankDateRaw","bankAmountRaw","bankDescription","extractionConfidence","extractionIssues"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"documentType":"=js:vars.documentType","payerName":"=js:vars.payerName","customerAccountRaw":"=js:vars.customerAccountRaw","paymentReference":"=js:vars.paymentReference","paymentDateRaw":"=js:vars.paymentDateRaw","totalPaidRaw":"=js:vars.totalPaidRaw","currency":"=js:vars.currency","remittanceNotes":"=js:vars.remittanceNotes","invoiceLines":"=js:vars.invoiceLines","bankCreditFound":"=js:vars.bankCreditFound","bankReference":"=js:vars.bankReference","bankDateRaw":"=js:vars.bankDateRaw","bankAmountRaw":"=js:vars.bankAmountRaw","bankDescription":"=js:vars.bankDescription","extractionConfidence":"=js:vars.extractionConfidence","extractionIssues":"=js:vars.extractionIssues"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error3" />
+          <uipath:output name="paymentId" type="string" source="=paymentId" var="paymentId" />
+          <uipath:output name="customerId" type="string" source="=customerId" var="customerId" />
+          <uipath:output name="customerName" type="string" source="=customerName" var="customerName" />
+          <uipath:output name="paymentAmount" type="number" source="=paymentAmount" var="paymentAmount" />
+          <uipath:output name="paymentDate" type="string" source="=paymentDate" var="paymentDate" />
+          <uipath:output name="currency" type="string" source="=currency" var="currency2" />
+          <uipath:output name="remittanceNotes" type="string" source="=remittanceNotes" var="remittanceNotes2" />
+          <uipath:output name="remittedInvoices" type="jsonSchema" subType="object" source="=remittedInvoices" var="remittedInvoices" />
+          <uipath:output name="remittanceLineTotal" type="number" source="=remittanceLineTotal" var="remittanceLineTotal" />
+          <uipath:output name="bankReference" type="string" source="=bankReference" var="bankReference2" />
+          <uipath:output name="bankAmount" type="number" source="=bankAmount" var="bankAmount" />
+          <uipath:output name="bankAmountMatches" type="boolean" source="=bankAmountMatches" var="bankAmountMatches" />
+          <uipath:output name="normalizationStatus" type="string" source="=normalizationStatus" var="normalizationStatus" />
+          <uipath:output name="normalizationIssues" type="string" source="=normalizationIssues" var="normalizationIssues" />
+          <uipath:output name="dataQualityScore" type="number" source="=dataQualityScore" var="dataQualityScore" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_6SjI50-Activity_epec9o</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_epec9o-Activity_cgVWlo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Activity_GW5Hd6" name="EDI 820 files">
+      <bpmn:incoming>edge_UY2gFo</bpmn:incoming>
+      <bpmn:outgoing>edge_TGqz1T</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="Activity_O4ATGM" name="Remittance emails / PDFs">
+      <bpmn:extensionElements>
+        <uipath:tags>
+          <uipath:tag key="caseTaskType">rpa</uipath:tag>
+        </uipath:tags>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bCXlqSAwI" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bmw3J8B9G" />
+            <uipath:input name="_label" type="string" value="R001 - Remittance Data Extraction" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"documentPath":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"documentPath":"=js:vars.documentPath"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error5" />
+          <uipath:output name="out_DocumentContent" type="string" source="=out_DocumentContent" var="outDocumentContent" />
+          <uipath:output name="out_OpenARData" type="string" source="=out_OpenARData" var="outOpenArData" />
+          <uipath:output name="out_BankStatementContent" type="string" source="=out_BankStatementContent" var="outBankStatementContent" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_ur0CgD</bpmn:incoming>
+      <bpmn:outgoing>edge_6RLl6n</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="Activity_oOxa2u" name="RPA Posting Automation">
+      <bpmn:incoming>edge_UJfiVy</bpmn:incoming>
+      <bpmn:incoming>edge_7XDHo1</bpmn:incoming>
+      <bpmn:incoming>edge_HiZ2pS</bpmn:incoming>
+      <bpmn:incoming>edge_me1e9U</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:task id="Activity_S8mbfG" name="Bank statements&#10;(Wells Fargo)">
+      <bpmn:incoming>edge_40SM2l</bpmn:incoming>
+      <bpmn:outgoing>edge_hN0qT9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_pH9Hv5" default="edge_myOpfQ">
+      <bpmn:incoming>edge_F4Flqv</bpmn:incoming>
+      <bpmn:outgoing>edge_7XDHo1</bpmn:outgoing>
+      <bpmn:outgoing>edge_myOpfQ</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_TTYexM" default="edge_ArJ4nL">
+      <bpmn:incoming>edge_cGafTO</bpmn:incoming>
+      <bpmn:outgoing>edge_ArJ4nL</bpmn:outgoing>
+      <bpmn:outgoing>edge_HiZ2pS</bpmn:outgoing>
+      <bpmn:outgoing>edge_uxD6kK</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:startEvent id="Event_start" name="Start event">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="52f00493-5215-45e6-bcb3-d254b1cefcd5" />
+        <uipath:activity version="v1">
+          <uipath:type value="uipath:Activity" version="v1" />
+          <uipath:output name="documentPath" type="string" source="=vars.vEblFe7Nw" var="documentPath" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_40SM2l</bpmn:outgoing>
+      <bpmn:outgoing>edge_ur0CgD</bpmn:outgoing>
+      <bpmn:outgoing>edge_UY2gFo</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="Gateway_YKsuLQ">
+      <bpmn:incoming>edge_6RLl6n</bpmn:incoming>
+      <bpmn:incoming>edge_hN0qT9</bpmn:incoming>
+      <bpmn:incoming>edge_TGqz1T</bpmn:incoming>
+      <bpmn:outgoing>edge_b8pXm2</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="edge_UJfiVy" sourceRef="Activity_D8S8mX" targetRef="Activity_oOxa2u" />
+    <bpmn:sequenceFlow id="edge_40SM2l" sourceRef="Event_start" targetRef="Activity_S8mbfG" />
+    <bpmn:sequenceFlow id="edge_6RLl6n" sourceRef="Activity_O4ATGM" targetRef="Gateway_YKsuLQ" />
+    <bpmn:sequenceFlow id="edge_7XDHo1" name="NO" sourceRef="Gateway_pH9Hv5" targetRef="Activity_oOxa2u">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.requiresHumanReview === false &amp;&amp; vars.recommendedAction !== "ROUTE_TO_HITL"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_6SjI50-Activity_epec9o" sourceRef="Activity_6SjI50" targetRef="Activity_epec9o" />
+    <bpmn:association id="edge_Activity_6SjI50-Text_Ingestion" sourceRef="Activity_6SjI50" targetRef="Text_Ingestion" />
+    <bpmn:association id="edge_Activity_6x6vG2-Text_Classification" sourceRef="Activity_6x6vG2" targetRef="Text_Classification" />
+    <bpmn:association id="edge_Activity_A1y0nG-Text_Review" sourceRef="Activity_A1y0nG" targetRef="Text_Review" />
+    <bpmn:association id="edge_Activity_cgVWlo-Text_Matching" sourceRef="Activity_cgVWlo" targetRef="Text_Matching" />
+    <bpmn:association id="edge_Activity_D8S8mX-Text_h3KQQ6" sourceRef="Activity_D8S8mX" targetRef="Text_h3KQQ6" />
+    <bpmn:sequenceFlow id="edge_Activity_epec9o-Activity_cgVWlo" sourceRef="Activity_epec9o" targetRef="Activity_cgVWlo" />
+    <bpmn:association id="edge_Activity_epec9o-Text_Normalization" sourceRef="Activity_epec9o" targetRef="Text_Normalization" />
+    <bpmn:association id="edge_Activity_GW5Hd6-Text_EDI820" sourceRef="Activity_GW5Hd6" targetRef="Text_EDI820" />
+    <bpmn:association id="edge_Activity_O4ATGM-Text_Remittance" sourceRef="Activity_O4ATGM" targetRef="Text_Remittance" />
+    <bpmn:association id="edge_Activity_oOxa2u-Text_Posting" sourceRef="Activity_oOxa2u" targetRef="Text_Posting" />
+    <bpmn:association id="edge_Activity_S8mbfG-Text_BankStatements" sourceRef="Activity_S8mbfG" targetRef="Text_BankStatements" />
+    <bpmn:sequenceFlow id="edge_ArJ4nL" name="NO_MATCH" sourceRef="Gateway_TTYexM" targetRef="Activity_A1y0nG" />
+    <bpmn:sequenceFlow id="edge_b8pXm2" sourceRef="Gateway_YKsuLQ" targetRef="Activity_6SjI50" />
+    <bpmn:sequenceFlow id="edge_cGafTO" sourceRef="Activity_cgVWlo" targetRef="Gateway_TTYexM" />
+    <bpmn:sequenceFlow id="edge_eFl4Rw" sourceRef="Activity_D8S8mX" targetRef="Activity_cgVWlo" />
+    <bpmn:sequenceFlow id="edge_F4Flqv" name="REVIEW_REQ" sourceRef="Activity_6x6vG2" targetRef="Gateway_pH9Hv5" />
+    <bpmn:sequenceFlow id="edge_HiZ2pS" name="EXACT_MATCH" sourceRef="Gateway_TTYexM" targetRef="Activity_oOxa2u">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.matchStatus === 'EXACT_MATCH'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_hN0qT9" sourceRef="Activity_S8mbfG" targetRef="Gateway_YKsuLQ" />
+    <bpmn:sequenceFlow id="edge_me1e9U" sourceRef="Activity_A1y0nG" targetRef="Activity_oOxa2u" />
+    <bpmn:sequenceFlow id="edge_myOpfQ" name="YES" sourceRef="Gateway_pH9Hv5" targetRef="Activity_A1y0nG" />
+    <bpmn:sequenceFlow id="edge_TGqz1T" sourceRef="Activity_GW5Hd6" targetRef="Gateway_YKsuLQ" />
+    <bpmn:sequenceFlow id="edge_u0mECy" sourceRef="Activity_D8S8mX" targetRef="Activity_6x6vG2" />
+    <bpmn:sequenceFlow id="edge_ur0CgD" sourceRef="Event_start" targetRef="Activity_O4ATGM" />
+    <bpmn:sequenceFlow id="edge_uxD6kK" name="VARIANCE" sourceRef="Gateway_TTYexM" targetRef="Activity_6x6vG2">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=js:vars.matchStatus === 'VARIANCE'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_UY2gFo" sourceRef="Event_start" targetRef="Activity_GW5Hd6" />
+    <bpmn:textAnnotation id="Text_BankStatements">
+      <bpmn:text>Collect bank statements from Wells Fargo for reconciliation.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Classification">
+      <bpmn:text>Classify deduction or short-pay exceptions and determine whether human review is required.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_EDI820">
+      <bpmn:text>Receive EDI 820 payment and remittance files as an alternate input source.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_h3KQQ6">
+      <bpmn:text>SAP Open AR
+(BAPIs via Integration Service)</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Ingestion">
+      <bpmn:text>Extract and structure remittance and bank statement data.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Matching">
+      <bpmn:text>Match payment references to invoices and calculate variance.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Normalization">
+      <bpmn:text>Normalize remittance, payment, and bank data before matching.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Posting">
+      <bpmn:text>Post the resolved payment exception to the target system.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Remittance">
+      <bpmn:text>Extract remittance documents and bank statement content from email and PDF sources.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Text_Review">
+      <bpmn:text>Reviewer enters reason code, approved deduction amount, and optional comment; then Approve or Reject.</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="S_Activity_6SjI50" bpmnElement="Activity_6SjI50">
+        <dc:Bounds x="602" y="206.33333333333331" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="602" y="291.3333333333333" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_6x6vG2" bpmnElement="Activity_6x6vG2">
+        <dc:Bounds x="1166" y="216" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1166" y="301" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_A1y0nG" bpmnElement="Activity_A1y0nG">
+        <dc:Bounds x="1342" y="216" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1342" y="301" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_cgVWlo" bpmnElement="Activity_cgVWlo">
+        <dc:Bounds x="910" y="216" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="910" y="301" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_D8S8mX" bpmnElement="Activity_D8S8mX">
+        <dc:Bounds x="894" y="376" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="894" y="461" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_epec9o" bpmnElement="Activity_epec9o">
+        <dc:Bounds x="752" y="206.33333333333331" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="752" y="291.3333333333333" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_GW5Hd6" bpmnElement="Activity_GW5Hd6">
+        <dc:Bounds x="334" y="312" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="334" y="397" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_O4ATGM" bpmnElement="Activity_O4ATGM">
+        <dc:Bounds x="334" y="72" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="334" y="157" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_UJfiVy" bpmnElement="edge_UJfiVy">
+        <di:waypoint x="994" y="416" />
+        <di:waypoint x="1008" y="416" />
+        <di:waypoint x="1008" y="480" />
+        <di:waypoint x="1632" y="480" />
+        <di:waypoint x="1632" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="S_Activity_oOxa2u" bpmnElement="Activity_oOxa2u">
+        <dc:Bounds x="1582" y="216" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1582" y="301" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_S8mbfG" bpmnElement="Activity_S8mbfG">
+        <dc:Bounds x="334" y="184" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="334" y="269" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_pH9Hv5" bpmnElement="Gateway_pH9Hv5">
+        <dc:Bounds x="1367" y="391" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1367" y="446" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_TTYexM" bpmnElement="Gateway_TTYexM">
+        <dc:Bounds x="1079" y="87" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1079" y="142" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Event_start" bpmnElement="Event_start">
+        <dc:Bounds x="206" y="254" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="206" y="295" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_YKsuLQ" bpmnElement="Gateway_YKsuLQ">
+        <dc:Bounds x="502" y="221.33333333333331" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="502" y="276.3333333333333" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_BankStatements" bpmnElement="Text_BankStatements">
+        <dc:Bounds x="158" y="136" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="221" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Classification" bpmnElement="Text_Classification">
+        <dc:Bounds x="1126" y="360" width="116" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1126" y="413" width="116" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_EDI820" bpmnElement="Text_EDI820">
+        <dc:Bounds x="294" y="408" width="180" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="294" y="493" width="180" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_h3KQQ6" bpmnElement="Text_h3KQQ6">
+        <dc:Bounds x="766" y="376" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="766" y="461" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Ingestion" bpmnElement="Text_Ingestion">
+        <dc:Bounds x="510" y="104" width="164" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="510" y="189" width="164" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Matching" bpmnElement="Text_Matching">
+        <dc:Bounds x="902" y="115.66666666666666" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="902" y="200.66666666666666" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Normalization" bpmnElement="Text_Normalization">
+        <dc:Bounds x="718" y="104" width="164" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="718" y="189" width="164" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Posting" bpmnElement="Text_Posting">
+        <dc:Bounds x="1710" y="184" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1710" y="269" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Remittance" bpmnElement="Text_Remittance">
+        <dc:Bounds x="278" y="-8" width="212" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="278" y="45" width="212" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Text_Review" bpmnElement="Text_Review">
+        <dc:Bounds x="1422" y="96" width="164" height="64" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1422" y="165" width="164" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_40SM2l" bpmnElement="edge_40SM2l">
+        <di:waypoint x="242" y="272" />
+        <di:waypoint x="288" y="272" />
+        <di:waypoint x="288" y="224" />
+        <di:waypoint x="334" y="224" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_6RLl6n" bpmnElement="edge_6RLl6n">
+        <di:waypoint x="434" y="112" />
+        <di:waypoint x="468" y="112" />
+        <di:waypoint x="468" y="246.33333333333331" />
+        <di:waypoint x="502" y="246.33333333333331" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_7XDHo1" bpmnElement="edge_7XDHo1">
+        <di:waypoint x="1417" y="416" />
+        <di:waypoint x="1499.5" y="416" />
+        <di:waypoint x="1499.5" y="256" />
+        <di:waypoint x="1582" y="256" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_6SjI50-Activity_epec9o" bpmnElement="edge_Activity_6SjI50-Activity_epec9o">
+        <di:waypoint x="702" y="246.33333333333331" />
+        <di:waypoint x="752" y="246.33333333333331" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_6SjI50-Text_Ingestion" bpmnElement="edge_Activity_6SjI50-Text_Ingestion">
+        <di:waypoint x="628.5472312703583" y="206.33333333333331" />
+        <di:waypoint x="615.4527687296417" y="184" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_6x6vG2-Text_Classification" bpmnElement="edge_Activity_6x6vG2-Text_Classification">
+        <di:waypoint x="1206" y="296" />
+        <di:waypoint x="1190" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_A1y0nG-Text_Review" bpmnElement="edge_Activity_A1y0nG-Text_Review">
+        <di:waypoint x="1427" y="216" />
+        <di:waypoint x="1476" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_cgVWlo-Text_Matching" bpmnElement="edge_Activity_cgVWlo-Text_Matching">
+        <di:waypoint x="956.8106312292359" y="216" />
+        <di:waypoint x="955.1893687707641" y="195.66666666666666" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_D8S8mX-Text_h3KQQ6" bpmnElement="edge_Activity_D8S8mX-Text_h3KQQ6">
+        <di:waypoint x="894" y="416" />
+        <di:waypoint x="866" y="416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_epec9o-Activity_cgVWlo" bpmnElement="edge_Activity_epec9o-Activity_cgVWlo">
+        <di:waypoint x="852" y="246.33333333333331" />
+        <di:waypoint x="881" y="246.33333333333331" />
+        <di:waypoint x="881" y="256" />
+        <di:waypoint x="910" y="256" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_epec9o-Text_Normalization" bpmnElement="edge_Activity_epec9o-Text_Normalization">
+        <di:waypoint x="801.2182410423453" y="206.33333333333331" />
+        <di:waypoint x="800.7817589576547" y="184" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_GW5Hd6-Text_EDI820" bpmnElement="edge_Activity_GW5Hd6-Text_EDI820">
+        <di:waypoint x="384" y="392" />
+        <di:waypoint x="384" y="408" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_O4ATGM-Text_Remittance" bpmnElement="edge_Activity_O4ATGM-Text_Remittance">
+        <di:waypoint x="384" y="72" />
+        <di:waypoint x="384" y="40" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_oOxa2u-Text_Posting" bpmnElement="edge_Activity_oOxa2u-Text_Posting">
+        <di:waypoint x="1682" y="243.5" />
+        <di:waypoint x="1710" y="236.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_S8mbfG-Text_BankStatements" bpmnElement="edge_Activity_S8mbfG-Text_BankStatements">
+        <di:waypoint x="334" y="210.36363636363637" />
+        <di:waypoint x="258" y="189.63636363636363" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_ArJ4nL" bpmnElement="edge_ArJ4nL">
+        <di:waypoint x="1129" y="112" />
+        <di:waypoint x="1392" y="112" />
+        <di:waypoint x="1392" y="216" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1154.4737324373855" y="105" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_b8pXm2" bpmnElement="edge_b8pXm2">
+        <di:waypoint x="552" y="246.33333333333331" />
+        <di:waypoint x="602" y="246.33333333333331" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_cGafTO" bpmnElement="edge_cGafTO">
+        <di:waypoint x="1010" y="256" />
+        <di:waypoint x="1044.5" y="256" />
+        <di:waypoint x="1044.5" y="112" />
+        <di:waypoint x="1079" y="112" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_eFl4Rw" bpmnElement="edge_eFl4Rw">
+        <di:waypoint x="994" y="416" />
+        <di:waypoint x="1014" y="416" />
+        <di:waypoint x="1014" y="336" />
+        <di:waypoint x="890" y="336" />
+        <di:waypoint x="890" y="256" />
+        <di:waypoint x="910" y="256" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_F4Flqv" bpmnElement="edge_F4Flqv">
+        <di:waypoint x="1266" y="256" />
+        <di:waypoint x="1316.5" y="256" />
+        <di:waypoint x="1316.5" y="416" />
+        <di:waypoint x="1367" y="416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_HiZ2pS" bpmnElement="edge_HiZ2pS">
+        <di:waypoint x="1104" y="87" />
+        <di:waypoint x="1104" y="67" />
+        <di:waypoint x="1632" y="67" />
+        <di:waypoint x="1632" y="216" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1158.419975565058" y="60" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_hN0qT9" bpmnElement="edge_hN0qT9">
+        <di:waypoint x="434" y="224" />
+        <di:waypoint x="468" y="224" />
+        <di:waypoint x="468" y="246.33333333333331" />
+        <di:waypoint x="502" y="246.33333333333331" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_me1e9U" bpmnElement="edge_me1e9U">
+        <di:waypoint x="1442" y="256" />
+        <di:waypoint x="1582" y="256" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_myOpfQ" bpmnElement="edge_myOpfQ">
+        <di:waypoint x="1392" y="391" />
+        <di:waypoint x="1392" y="296" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_TGqz1T" bpmnElement="edge_TGqz1T">
+        <di:waypoint x="434" y="352" />
+        <di:waypoint x="468" y="352" />
+        <di:waypoint x="468" y="246.33333333333331" />
+        <di:waypoint x="502" y="246.33333333333331" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_u0mECy" bpmnElement="edge_u0mECy">
+        <di:waypoint x="994" y="416" />
+        <di:waypoint x="1080" y="416" />
+        <di:waypoint x="1080" y="256" />
+        <di:waypoint x="1166" y="256" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_ur0CgD" bpmnElement="edge_ur0CgD">
+        <di:waypoint x="242" y="272" />
+        <di:waypoint x="288" y="272" />
+        <di:waypoint x="288" y="112" />
+        <di:waypoint x="334" y="112" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_uxD6kK" bpmnElement="edge_uxD6kK">
+        <di:waypoint x="1104" y="137" />
+        <di:waypoint x="1104" y="160" />
+        <di:waypoint x="1216" y="160" />
+        <di:waypoint x="1216" y="216" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1119.532681734881" y="153" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_UY2gFo" bpmnElement="edge_UY2gFo">
+        <di:waypoint x="242" y="272" />
+        <di:waypoint x="288" y="272" />
+        <di:waypoint x="288" y="352" />
+        <di:waypoint x="334" y="352" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "A005 - Sample",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "931346f8-a106-4e04-b3c5-d5cfbba8a5f9",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "A005 - Sample",
+      "description": null
+    },
+    "locks": [],
+    "key": "f042efba-dd9d-484c-82c4-89e2bd472149"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "081cc5e3-9661-4f3c-83a5-5199bfb1430d",
+      "input": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string",
+            "description": "Payment / bank transaction ID"
+          },
+          "customerId": {
+            "type": "string",
+            "description": "SAP customer number"
+          },
+          "customerName": {
+            "type": "string",
+            "description": "Customer name"
+          },
+          "paymentAmount": {
+            "type": "number",
+            "description": "Amount received in USD"
+          },
+          "paymentDate": {
+            "type": "string",
+            "description": "Payment date YYYY-MM-DD"
+          },
+          "remittanceNotes": {
+            "type": "string",
+            "description": "Raw remittance text / deduction notes"
+          },
+          "matchedInvoices": {
+            "type": "array",
+            "description": "Invoices matched by A003",
+            "items": {
+              "type": "object",
+              "properties": {
+                "invoiceNumber": {
+                  "type": "string"
+                },
+                "invoiceDate": {
+                  "type": "string"
+                },
+                "openAmount": {
+                  "type": "number"
+                },
+                "paymentTerms": {
+                  "type": "string"
+                },
+                "remittedAmount": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "invoiceNumber",
+                "openAmount",
+                "remittedAmount"
+              ]
+            }
+          },
+          "varianceAmount": {
+            "type": "number",
+            "description": "Open amount minus paid amount"
+          },
+          "matchConfidence": {
+            "type": "number",
+            "description": "A003 match confidence 0-1"
+          }
+        },
+        "required": [
+          "paymentId",
+          "paymentAmount",
+          "matchedInvoices",
+          "varianceAmount"
+        ],
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "classification": {
+            "type": "string"
+          },
+          "deductionLines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "invoiceNumber": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "reasonCode": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "invoiceNumber",
+                "amount",
+                "reasonCode",
+                "evidence"
+              ]
+            }
+          },
+          "recommendedAction": {
+            "type": "string"
+          },
+          "requiresHumanReview": {
+            "type": "boolean"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "classification",
+          "deductionLines",
+          "recommendedAction",
+          "requiresHumanReview",
+          "confidence",
+          "rationale"
+        ]
+      }
+    }
+  ]
+}

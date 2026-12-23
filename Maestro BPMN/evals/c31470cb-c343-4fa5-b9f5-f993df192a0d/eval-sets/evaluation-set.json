@@ -1,0 +1,842 @@
+{
+  "version": "1.0",
+  "schemaVersion": 4,
+  "id": "eval-set-001",
+  "name": "Dataset",
+  "evaluatorRefs": [
+    "llm-judge-trajectory-evaluator"
+  ],
+  "evaluations": [
+    {
+      "id": "4dfe041c-1b81-4a03-82e1-7ea122a7b53b",
+      "name": "Trace Run 1",
+      "inputs": {
+        "documentPath": "EDI820_WayneIndustrial_PMT-1000.txt"
+      },
+      "expectedOutput": {},
+      "evaluationCriterias": {
+        "llm-judge-trajectory-eval-001": {
+          "expectedAgentBehavior": "The flow should follow the captured successful path and complete with the expected result."
+        }
+      },
+      "createdAt": "2026-10-20T01:39:27.570Z",
+      "updatedAt": "2026-10-20T01:39:27.570Z",
+      "simulations": [
+        {
+          "componentId": "Activity_O4ATGM",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "out_DocumentContent": {
+                "type": "string"
+              },
+              "out_OpenARData": {
+                "type": "string"
+              },
+              "out_BankStatementContent": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "out_OpenARData": "customerId,customerName,invoiceNumber,invoiceDate,dueDate,openAmount,paymentTerms,companyCode,currency,documentType,status\r\nC-100,Acme Retail Inc.,90001,2026-10-01,2026-10-31,10000.0,2/10 Net 30,1000,USD,RV,OPEN\r\nC-100,Acme Retail Inc.,90002,2026-10-05,2026-11-04,4250.0,2/10 Net 30,1000,USD,RV,OPEN\r\nC-200,Globex Foods Corp.,90011,2026-09-20,2026-10-20,15000.0,Net 30,1000,USD,RV,OPEN\r\nC-200,Globex Foods Corp.,90012,2026-10-02,2026-11-01,6800.0,Net 30,1000,USD,RV,OPEN\r\nC-300,Initech Supply LLC,90020,2026-09-15,2026-10-15,12000.0,Net 30,1000,USD,RV,OPEN\r\nC-300,Initech Supply LLC,90021,2026-09-18,2026-10-18,12500.0,Net 30,1000,USD,RV,OPEN\r\nC-300,Initech Supply LLC,90022,2026-10-01,2026-10-31,3975.0,Net 30,1000,USD,RV,OPEN\r\nC-400,Wayne Industrial Corp,90030,2026-09-25,2026-10-25,8500.0,Net 30,1000,USD,RV,OPEN\r\nC-400,Wayne Industrial Corp,90031,2026-10-06,2026-11-05,2240.0,Net 30,1000,USD,RV,OPEN\r\n",
+            "out_DocumentContent": "ISA*00*          *00*          *ZZ*WAYNEIND       *ZZ*DEMOCORP       *261013*0930*U*00401*000000101*0*P*>~\nGS*RA*WAYNEIND*DEMOCORP*20261013*0930*101*X*004010~\nST*820*0001~\nBPR*C*8500*C*ACH*CCP*01*121000248*DA*4120000001*1234567890**01*121000248*DA*9876543210*20261013~\nTRN*1*PMT-1000*1234567890~\nREF*CR*C-400~\nDTM*097*20261013~\nN1*PR*WAYNE INDUSTRIAL CORP~\nN1*PE*DEMOCORP USA INC~\nENT*1~\nRMR*IV*90030**8500*8500~\nDTM*003*20260925~\nSE*12*0001~\nGE*1*101~\nIEA*1*000000101~\n",
+            "out_BankStatementContent": "Date,Account,Transaction Type,Amount,Currency,Description,Bank Reference,Customer Reference\r\n2026-10-08,WF-4120000001,ACH CREDIT,9800.00,USD,ACME RETAIL INC CCD PMT,WF26100800117,PMT-1001\r\n2026-10-12,WF-4120000001,ACH CREDIT,14250.00,USD,GLOBEX FOODS CORP CCD PMT,WF26101200342,PMT-1002\r\n2026-10-13,WF-4120000001,ACH CREDIT,8500.00,USD,WAYNE INDUSTRIAL CTX 820,WF26101300056,PMT-1000\r\n2026-10-14,WF-4120000001,ACH CREDIT,21400.00,USD,INITECH SUPPLY LLC CCD,WF26101400219,PMT-1003\r\n2026-10-14,WF-4120000001,SERVICE FEE,-45.00,USD,ACH MONTHLY SERVICE FEE,WF26101400901,\r\n"
+          }
+        },
+        {
+          "componentId": "Activity_epec9o",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "paymentId": {
+                "type": "string"
+              },
+              "customerId": {
+                "type": "string"
+              },
+              "customerName": {
+                "type": "string"
+              },
+              "paymentAmount": {
+                "type": "string"
+              },
+              "paymentDate": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "remittanceNotes": {
+                "type": "string"
+              },
+              "remittedInvoices": {
+                "type": "object"
+              },
+              "remittanceLineTotal": {
+                "type": "string"
+              },
+              "bankReference": {
+                "type": "string"
+              },
+              "bankAmount": {
+                "type": "string"
+              },
+              "bankAmountMatches": {
+                "type": "boolean"
+              },
+              "normalizationStatus": {
+                "type": "string"
+              },
+              "normalizationIssues": {
+                "type": "string"
+              },
+              "dataQualityScore": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "paymentDate": "2026-10-13",
+            "bankAmountMatches": true,
+            "customerId": "C-400",
+            "normalizationStatus": "WARNING",
+            "remittanceLineTotal": 0,
+            "dataQualityScore": 0.9,
+            "paymentId": "PMT-1000",
+            "bankAmount": 8500,
+            "customerName": "Wayne Industrial Corp",
+            "currency": "USD",
+            "bankReference": "WF26101300056",
+            "remittanceNotes": "RMR*IV*90030**8500*8500",
+            "paymentAmount": 8500,
+            "normalizationIssues": "Invoice 90030 has a missing deduction amount.",
+            "remittedInvoices": [
+              {
+                "invoiceNumber": "90030",
+                "invoiceDate": "2026-09-25",
+                "grossAmount": 8500,
+                "deductionAmount": 0,
+                "netPaidAmount": 8500,
+                "amountsMissing": true,
+                "remark": ""
+              }
+            ]
+          }
+        },
+        {
+          "componentId": "Activity_cgVWlo",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "matchStatus": {
+                "type": "string"
+              },
+              "paymentId": {
+                "type": "string"
+              },
+              "customerId": {
+                "type": "string"
+              },
+              "customerName": {
+                "type": "string"
+              },
+              "paymentAmount": {
+                "type": "string"
+              },
+              "paymentDate": {
+                "type": "string"
+              },
+              "remittanceNotes": {
+                "type": "string"
+              },
+              "matchedInvoices": {
+                "type": "object"
+              },
+              "totalOpenAmount": {
+                "type": "string"
+              },
+              "varianceAmount": {
+                "type": "string"
+              },
+              "matchConfidence": {
+                "type": "string"
+              },
+              "matchMethod": {
+                "type": "string"
+              },
+              "unmatchedReferences": {
+                "type": "string"
+              },
+              "bankReference": {
+                "type": "string"
+              },
+              "matchRationale": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "paymentDate": "2026-10-13",
+            "unmatchedReferences": "none",
+            "totalOpenAmount": 8500,
+            "customerId": "C-400",
+            "varianceAmount": 0,
+            "matchMethod": "REFERENCE",
+            "paymentId": "PMT-1000",
+            "customerName": "Wayne Industrial Corp",
+            "matchRationale": "Remittance reference 90030 matches an open invoice for customer C-400. The payment fully settles the invoice with no variance; allocation follows the missing-amounts rule.",
+            "bankReference": "WF26101300056",
+            "remittanceNotes": "RMR*IV*90030**8500*8500",
+            "paymentAmount": 8500,
+            "matchConfidence": 0.9,
+            "matchedInvoices": [
+              {
+                "invoiceNumber": "90030",
+                "invoiceDate": "2026-09-25",
+                "openAmount": 8500,
+                "paymentTerms": "Net 30",
+                "remittedAmount": 8500
+              }
+            ],
+            "matchStatus": "EXACT_MATCH"
+          }
+        },
+        {
+          "componentId": "Activity_6SjI50",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "documentType": {
+                "type": "string"
+              },
+              "payerName": {
+                "type": "string"
+              },
+              "customerAccountRaw": {
+                "type": "string"
+              },
+              "paymentReference": {
+                "type": "string"
+              },
+              "paymentDateRaw": {
+                "type": "string"
+              },
+              "totalPaidRaw": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "remittanceNotes": {
+                "type": "string"
+              },
+              "invoiceLines": {
+                "type": "object"
+              },
+              "bankCreditFound": {
+                "type": "boolean"
+              },
+              "bankReference": {
+                "type": "string"
+              },
+              "bankDateRaw": {
+                "type": "string"
+              },
+              "bankAmountRaw": {
+                "type": "string"
+              },
+              "bankDescription": {
+                "type": "string"
+              },
+              "extractionConfidence": {
+                "type": "string"
+              },
+              "extractionIssues": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "currency": "USD",
+            "documentType": "REMITTANCE_PDF",
+            "bankAmountRaw": "8500.00",
+            "bankCreditFound": true,
+            "extractionIssues": "none",
+            "remittanceNotes": "RMR*IV*90030**8500*8500",
+            "bankDateRaw": "2026-10-13",
+            "paymentReference": "PMT-1000",
+            "extractionConfidence": 1,
+            "bankReference": "WF26101300056",
+            "invoiceLines": [
+              {
+                "invoiceRef": "90030",
+                "invoiceDateRaw": "20260925",
+                "grossAmountRaw": "8500",
+                "deductionRaw": "",
+                "netPaidRaw": "8500",
+                "remark": ""
+              }
+            ],
+            "totalPaidRaw": "8500",
+            "customerAccountRaw": "C-400",
+            "payerName": "WAYNE INDUSTRIAL CORP",
+            "bankDescription": "WAYNE INDUSTRIAL CTX 820",
+            "paymentDateRaw": "20261013"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d0bf32a8-bc1b-4c87-aa1f-00950439157f",
+      "name": "Trace Run 2",
+      "inputs": {
+        "documentPath": "Remittance_InitechSupply_PMT-1003.pdf"
+      },
+      "expectedOutput": {},
+      "evaluationCriterias": {
+        "llm-judge-trajectory-eval-001": {
+          "expectedAgentBehavior": "The flow should follow the captured successful path and complete with the expected result."
+        }
+      },
+      "createdAt": "2026-10-20T01:58:50.589Z",
+      "updatedAt": "2026-10-20T01:58:50.589Z",
+      "simulations": [
+        {
+          "componentId": "Activity_O4ATGM",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "out_DocumentContent": {
+                "type": "string"
+              },
+              "out_OpenARData": {
+                "type": "string"
+              },
+              "out_BankStatementContent": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "out_DocumentContent": "Initech Supply LLC\r\n1200 Industrial Pkwy, Austin, TX 78744\r\n\r\nREMITTANCE ADVICE\r\nPayee DemoCorp USA Inc.\r\nCustomer Account # C-300\r\nPayment Reference PMT-1003\r\nPayment Date 2026-10-14\r\nPayment Method ACH - Wells Fargo\r\nTotal Paid USD 21,400.00\r\n\r\nInvoice # Inv Date Gross Amt Deduction Net Paid Remarks\r\n90020 2026-09-15 Inv 90020, 90021\r\n90021 2026-09-18\r\nTOTAL 21,400.00\r\n\r\nPayment for Inv 90020, 90021.\r\n\r\nPlease direct questions regarding this remittance to accounts.payable@initech-demo.com\r\nDEMO DOCUMENT - FICTITIOUS DATA FOR UIPATH MAESTRO POC",
+            "out_BankStatementContent": "Date,Account,Transaction Type,Amount,Currency,Description,Bank Reference,Customer Reference\r\n2026-10-08,WF-4120000001,ACH CREDIT,9800.00,USD,ACME RETAIL INC CCD PMT,WF26100800117,PMT-1001\r\n2026-10-12,WF-4120000001,ACH CREDIT,14250.00,USD,GLOBEX FOODS CORP CCD PMT,WF26101200342,PMT-1002\r\n2026-10-13,WF-4120000001,ACH CREDIT,8500.00,USD,WAYNE INDUSTRIAL CTX 820,WF26101300056,PMT-1000\r\n2026-10-14,WF-4120000001,ACH CREDIT,21400.00,USD,INITECH SUPPLY LLC CCD,WF26101400219,PMT-1003\r\n2026-10-14,WF-4120000001,SERVICE FEE,-45.00,USD,ACH MONTHLY SERVICE FEE,WF26101400901,\r\n",
+            "out_OpenARData": "customerId,customerName,invoiceNumber,invoiceDate,dueDate,openAmount,paymentTerms,companyCode,currency,documentType,status\r\nC-100,Acme Retail Inc.,90001,2026-10-01,2026-10-31,10000.0,2/10 Net 30,1000,USD,RV,OPEN\r\nC-100,Acme Retail Inc.,90002,2026-10-05,2026-11-04,4250.0,2/10 Net 30,1000,USD,RV,OPEN\r\nC-200,Globex Foods Corp.,90011,2026-09-20,2026-10-20,15000.0,Net 30,1000,USD,RV,OPEN\r\nC-200,Globex Foods Corp.,90012,2026-10-02,2026-11-01,6800.0,Net 30,1000,USD,RV,OPEN\r\nC-300,Initech Supply LLC,90020,2026-09-15,2026-10-15,12000.0,Net 30,1000,USD,RV,OPEN\r\nC-300,Initech Supply LLC,90021,2026-09-18,2026-10-18,12500.0,Net 30,1000,USD,RV,OPEN\r\nC-300,Initech Supply LLC,90022,2026-10-01,2026-10-31,3975.0,Net 30,1000,USD,RV,OPEN\r\nC-400,Wayne Industrial Corp,90030,2026-09-25,2026-10-25,8500.0,Net 30,1000,USD,RV,OPEN\r\nC-400,Wayne Industrial Corp,90031,2026-10-06,2026-11-05,2240.0,Net 30,1000,USD,RV,OPEN\r\n"
+          }
+        },
+        {
+          "componentId": "Activity_epec9o",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "paymentId": {
+                "type": "string"
+              },
+              "customerId": {
+                "type": "string"
+              },
+              "customerName": {
+                "type": "string"
+              },
+              "paymentAmount": {
+                "type": "string"
+              },
+              "paymentDate": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "remittanceNotes": {
+                "type": "string"
+              },
+              "remittedInvoices": {
+                "type": "object"
+              },
+              "remittanceLineTotal": {
+                "type": "string"
+              },
+              "bankReference": {
+                "type": "string"
+              },
+              "bankAmount": {
+                "type": "string"
+              },
+              "bankAmountMatches": {
+                "type": "boolean"
+              },
+              "normalizationStatus": {
+                "type": "string"
+              },
+              "normalizationIssues": {
+                "type": "string"
+              },
+              "dataQualityScore": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "remittedInvoices": [
+              {
+                "invoiceNumber": "90020",
+                "invoiceDate": "2026-09-15",
+                "grossAmount": 0,
+                "deductionAmount": 0,
+                "netPaidAmount": 0,
+                "amountsMissing": true,
+                "remark": "Inv 90020, 90021"
+              },
+              {
+                "invoiceNumber": "90021",
+                "invoiceDate": "2026-09-18",
+                "grossAmount": 0,
+                "deductionAmount": 0,
+                "netPaidAmount": 0,
+                "amountsMissing": true,
+                "remark": ""
+              }
+            ],
+            "bankAmountMatches": false,
+            "customerName": "Initech Supply LLC",
+            "customerId": "C-300",
+            "remittanceNotes": "Payment for Inv 90020, 90021.",
+            "remittanceLineTotal": 0,
+            "currency": "USD",
+            "paymentAmount": 21400,
+            "paymentId": "PMT-1003",
+            "paymentDate": "2026-10-14",
+            "normalizationStatus": "WARNING",
+            "normalizationIssues": "Invoice amounts are missing for both lines; bank amount does not match remittance line total.",
+            "bankReference": "WF26101400219",
+            "dataQualityScore": 0.68,
+            "bankAmount": 21400
+          }
+        },
+        {
+          "componentId": "Activity_cgVWlo",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "matchStatus": {
+                "type": "string"
+              },
+              "paymentId": {
+                "type": "string"
+              },
+              "customerId": {
+                "type": "string"
+              },
+              "customerName": {
+                "type": "string"
+              },
+              "paymentAmount": {
+                "type": "string"
+              },
+              "paymentDate": {
+                "type": "string"
+              },
+              "remittanceNotes": {
+                "type": "string"
+              },
+              "matchedInvoices": {
+                "type": "object"
+              },
+              "totalOpenAmount": {
+                "type": "string"
+              },
+              "varianceAmount": {
+                "type": "string"
+              },
+              "matchConfidence": {
+                "type": "string"
+              },
+              "matchMethod": {
+                "type": "string"
+              },
+              "unmatchedReferences": {
+                "type": "string"
+              },
+              "bankReference": {
+                "type": "string"
+              },
+              "matchRationale": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "matchedInvoices": [
+              {
+                "invoiceNumber": "90020",
+                "invoiceDate": "2026-09-15",
+                "openAmount": 12000,
+                "paymentTerms": "Net 30",
+                "remittedAmount": 12000
+              },
+              {
+                "invoiceNumber": "90021",
+                "invoiceDate": "2026-09-18",
+                "openAmount": 12500,
+                "paymentTerms": "Net 30",
+                "remittedAmount": 9400
+              }
+            ],
+            "paymentAmount": 21400,
+            "customerName": "Initech Supply LLC",
+            "unmatchedReferences": "none",
+            "matchConfidence": 0.85,
+            "totalOpenAmount": 24500,
+            "matchStatus": "VARIANCE",
+            "varianceAmount": 3100,
+            "matchMethod": "REFERENCE",
+            "paymentId": "PMT-1003",
+            "customerId": "C-300",
+            "matchRationale": "Both remitted invoice references are open SAP items for C-300. Since remittance line amounts are missing, the USD 21,400.00 payment was allocated oldest invoice first, leaving a USD 3,100.00 short-pay variance.",
+            "remittanceNotes": "Payment for Inv 90020, 90021.",
+            "bankReference": "WF26101400219",
+            "paymentDate": "2026-10-14"
+          }
+        },
+        {
+          "componentId": "Activity_6SjI50",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "documentType": {
+                "type": "string"
+              },
+              "payerName": {
+                "type": "string"
+              },
+              "customerAccountRaw": {
+                "type": "string"
+              },
+              "paymentReference": {
+                "type": "string"
+              },
+              "paymentDateRaw": {
+                "type": "string"
+              },
+              "totalPaidRaw": {
+                "type": "string"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "remittanceNotes": {
+                "type": "string"
+              },
+              "invoiceLines": {
+                "type": "object"
+              },
+              "bankCreditFound": {
+                "type": "boolean"
+              },
+              "bankReference": {
+                "type": "string"
+              },
+              "bankDateRaw": {
+                "type": "string"
+              },
+              "bankAmountRaw": {
+                "type": "string"
+              },
+              "bankDescription": {
+                "type": "string"
+              },
+              "extractionConfidence": {
+                "type": "string"
+              },
+              "extractionIssues": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "bankAmountRaw": "21400.00",
+            "totalPaidRaw": "21,400.00",
+            "bankDescription": "INITECH SUPPLY LLC CCD",
+            "bankCreditFound": true,
+            "paymentReference": "PMT-1003",
+            "paymentDateRaw": "2026-10-14",
+            "extractionConfidence": 0.88,
+            "documentType": "REMITTANCE_PDF",
+            "invoiceLines": [
+              {
+                "invoiceRef": "90020",
+                "invoiceDateRaw": "2026-09-15",
+                "grossAmountRaw": "",
+                "deductionRaw": "",
+                "netPaidRaw": "",
+                "remark": "Inv 90020, 90021"
+              },
+              {
+                "invoiceRef": "90021",
+                "invoiceDateRaw": "2026-09-18",
+                "grossAmountRaw": "",
+                "deductionRaw": "",
+                "netPaidRaw": "",
+                "remark": ""
+              }
+            ],
+            "bankReference": "WF26101400219",
+            "remittanceNotes": "Payment for Inv 90020, 90021.",
+            "extractionIssues": "Individual invoice gross amounts, deductions, and net paid amounts are missing; the remark \"Inv 90020, 90021\" is ambiguously placed in the invoice table.",
+            "customerAccountRaw": "C-300",
+            "payerName": "Initech Supply LLC",
+            "currency": "USD",
+            "bankDateRaw": "2026-10-14"
+          }
+        },
+        {
+          "componentId": "Activity_A1y0nG",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "ReviewerReasonCode": {
+                "type": "string"
+              },
+              "ApprovedDeductionAmount": {
+                "type": "string"
+              },
+              "ReviewerComment": {
+                "type": "string"
+              },
+              "Action": {
+                "type": "string"
+              },
+              "hitlTask": {
+                "type": "object"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "ReviewerComment": "N/A",
+            "Action": "Approve",
+            "MatchedInvoicesSummary": [
+              {
+                "invoiceNumber": "90020",
+                "invoiceDate": "2026-09-15",
+                "openAmount": 12000,
+                "paymentTerms": "Net 30",
+                "remittedAmount": 12000
+              },
+              {
+                "invoiceNumber": "90021",
+                "invoiceDate": "2026-09-18",
+                "openAmount": 12500,
+                "paymentTerms": "Net 30",
+                "remittedAmount": 9400
+              }
+            ],
+            "ReviewerReasonCode": "SSS",
+            "hitlTask": {
+              "Id": 102052221,
+              "Key": "2c40a93a-0347-4c25-97cd-3866405bcb4a",
+              "Title": "HITL",
+              "Status": 2,
+              "Action": "Approve",
+              "ActionLabel": "Approve",
+              "Priority": 1,
+              "Type": 5,
+              "Data": {
+                "PaymentId": "PMT-1003",
+                "CustomerName": "Initech Supply LLC",
+                "PaymentAmount": 21400,
+                "VarianceAmount": 3100,
+                "ExceptionSource": "DEDUCTION",
+                "AiClassification": "ROUTE_TO_HITL",
+                "AiRecommendation": "Route for human review and obtain supporting documentation or a stated deduction reason for the $3,100.00 short payment on invoice 90021.",
+                "AiRationale": "The matched invoices total $24,500.00 and the payment is $21,400.00, leaving a $3,100.00 short payment on invoice 90021. The remittance only states \"Payment for Inv 90020, 90021.\" and provides no qualifying deduction reference; the variance also exceeds the $2,500 automatic-deduction limit.",
+                "MatchedInvoicesSummary": [
+                  {
+                    "invoiceNumber": "90020",
+                    "invoiceDate": "2026-09-15",
+                    "openAmount": 12000,
+                    "paymentTerms": "Net 30",
+                    "remittedAmount": 12000
+                  },
+                  {
+                    "invoiceNumber": "90021",
+                    "invoiceDate": "2026-09-18",
+                    "openAmount": 12500,
+                    "paymentTerms": "Net 30",
+                    "remittedAmount": 9400
+                  }
+                ],
+                "ReviewerReasonCode": "SSS",
+                "ApprovedDeductionAmount": 0,
+                "ReviewerComment": "N/A"
+              },
+              "CompletedByUser": {
+                "Id": 1777612,
+                "Name": "Sagar",
+                "Surname": "Sable",
+                "UserName": "sagar.sable@uipath.com",
+                "EmailAddress": "sagar.sable@uipath.com",
+                "DisplayName": "Sagar Sable",
+                "Type": 2,
+                "AuthenticationSource": "local"
+              },
+              "AssignedToUser": {
+                "Id": 1777612,
+                "Name": "Sagar",
+                "Surname": "Sable",
+                "UserName": "sagar.sable@uipath.com",
+                "EmailAddress": "sagar.sable@uipath.com",
+                "DisplayName": "Sagar Sable",
+                "Type": 2,
+                "AuthenticationSource": "local"
+              },
+              "AssignedToUserId": 1777612,
+              "TaskAssignmentCriteria": 0,
+              "TaskAssignees": [],
+              "CompletionTime": "2026-10-20T01:58:36.1876843+00:00",
+              "CreationTime": "2026-10-20T01:57:21.1452076+00:00",
+              "LastModificationTime": "2026-10-20T01:58:36.187701+00:00",
+              "LastAssignedTime": "2026-10-20T01:57:52.0890061+00:00",
+              "OrganizationUnitId": 1056882,
+              "OrganizationUnitFullyQualifiedName": "sagar.sable@uipath.com's workspace",
+              "CreatorJobKey": "b82c86b9-c425-4973-817f-4d14e414b597",
+              "ProcessingTime": 32,
+              "IsDeleted": false,
+              "CreatorUserId": 1777612,
+              "LastModifierUserId": 1777612,
+              "Tags": [
+                {
+                  "Name": "externalid",
+                  "DisplayName": "b82c86b9-c425-4973-817f-4d14e414b597",
+                  "Value": "b82c86b9-c425-4973-817f-4d14e414b597",
+                  "DisplayValue": "b82c86b9-c425-4973-817f-4d14e414b597"
+                }
+              ],
+              "AppTasksMetadata": {
+                "Id": 100104547,
+                "AppId": "00000000000000000000000000000000",
+                "AppVersion": 0,
+                "AppType": 0,
+                "CreationTime": "2026-10-20T01:57:21.1447852+00:00"
+              },
+              "TaskSlaDetails": [],
+              "TaskSource": {
+                "SourceName": 2,
+                "SourceId": "b82c86b9-c425-4973-817f-4d14e414b597",
+                "JobId": "b82c86b9-c425-4973-817f-4d14e414b597"
+              }
+            },
+            "PaymentId": "PMT-1003",
+            "AiRationale": "The matched invoices total $24,500.00 and the payment is $21,400.00, leaving a $3,100.00 short payment on invoice 90021. The remittance only states \"Payment for Inv 90020, 90021.\" and provides no qualifying deduction reference; the variance also exceeds the $2,500 automatic-deduction limit.",
+            "ExceptionSource": "DEDUCTION",
+            "AiRecommendation": "Route for human review and obtain supporting documentation or a stated deduction reason for the $3,100.00 short payment on invoice 90021.",
+            "AiClassification": "ROUTE_TO_HITL",
+            "PaymentAmount": 21400,
+            "ApprovedDeductionAmount": 0,
+            "VarianceAmount": 3100,
+            "CustomerName": "Initech Supply LLC"
+          }
+        },
+        {
+          "componentId": "Activity_6x6vG2",
+          "componentType": "Node",
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "Error": {
+                "type": "object"
+              },
+              "classification": {
+                "type": "string"
+              },
+              "deductionLines": {
+                "type": "object"
+              },
+              "recommendedAction": {
+                "type": "string"
+              },
+              "requiresHumanReview": {
+                "type": "boolean"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          },
+          "simulationStrategy": "Static",
+          "mockValue": {
+            "classification": "ROUTE_TO_HITL",
+            "requiresHumanReview": true,
+            "confidence": 0.85,
+            "rationale": "The matched invoices total $24,500.00 and the payment is $21,400.00, leaving a $3,100.00 short payment on invoice 90021. The remittance only states \"Payment for Inv 90020, 90021.\" and provides no qualifying deduction reference; the variance also exceeds the $2,500 automatic-deduction limit.",
+            "deductionLines": [
+              {
+                "invoiceNumber": "90021",
+                "amount": 3100,
+                "reasonCode": "D99",
+                "evidence": "\"Payment for Inv 90020, 90021.\""
+              }
+            ],
+            "recommendedAction": "Route for human review and obtain supporting documentation or a stated deduction reason for the $3,100.00 short payment on invoice 90021."
+          }
+        }
+      ]
+    }
+  ],
+  "fileName": "evaluation-set.json",
+  "createdAt": "2026-10-05T13:11:08.008Z",
+  "updatedAt": "2026-10-20T01:58:50.589Z",
+  "target": {
+    "kind": "flow",
+    "entrypoint": "Event_start"
+  },
+  "nodeEval": false,
+  "selectedEntrypoint": "Event_start"
+}

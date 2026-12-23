@@ -1,0 +1,117 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "process",
+      "key": "A004 - Deduction & Short-pay Classification Agent",
+      "id": "processA004 - Deduction & Short-pay Classification Agent",
+      "value": {
+        "name": {
+          "defaultValue": "A004 - Deduction & Short-pay Classification Agent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "A004 - Deduction & short-pay\nclassification agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "A001 - Ingestion & Extraction Agent",
+      "id": "processA001 - Ingestion & Extraction Agent",
+      "value": {
+        "name": {
+          "defaultValue": "A001 - Ingestion & Extraction Agent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "A001 - Ingestion &\nExtraction agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "A002 - Normalization Agent",
+      "id": "processA002 - Normalization Agent",
+      "value": {
+        "name": {
+          "defaultValue": "A002 - Normalization Agent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "A002 - Normalization\nagent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "A003 - Multi-reference Matching Agent",
+      "id": "processA003 - Multi-reference Matching Agent",
+      "value": {
+        "name": {
+          "defaultValue": "A003 - Multi-reference Matching Agent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "A003 - Multi-reference\nmatching agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "R001 - Remittance Data Extraction",
+      "id": "processR001 - Remittance Data Extraction",
+      "value": {
+        "name": {
+          "defaultValue": "R001 - Remittance Data Extraction",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Remittance emails / PDFs",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "app",
+      "key": "EscalationApp",
+      "id": "appEscalationApp",
+      "value": {
+        "name": {
+          "defaultValue": "EscalationApp",
+          "isExpression": false,
+          "displayName": "App name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Action app (placeholder)",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    }
+  ]
+}

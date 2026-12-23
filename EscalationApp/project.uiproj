@@ -1,0 +1,10 @@
+{
+  "ProjectType": "WebApp",
+  "WebAppSettings": {
+    "AppId": "IDd855cf0ecd7e41f19e52a4214899c552",
+    "IsCoreProject": true
+  },
+  "Name": "EscalationApp",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}

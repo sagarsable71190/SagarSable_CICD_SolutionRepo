@@ -1,0 +1,369 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "documentType": {
+        "type": "string"
+      },
+      "payerName": {
+        "type": "string"
+      },
+      "customerAccountRaw": {
+        "type": "string"
+      },
+      "paymentReference": {
+        "type": "string"
+      },
+      "paymentDateRaw": {
+        "type": "string"
+      },
+      "totalPaidRaw": {
+        "type": "string"
+      },
+      "currency": {
+        "type": "string"
+      },
+      "remittanceNotes": {
+        "type": "string"
+      },
+      "invoiceLines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceRef": {
+              "type": "string"
+            },
+            "invoiceDateRaw": {
+              "type": "string"
+            },
+            "grossAmountRaw": {
+              "type": "string"
+            },
+            "deductionRaw": {
+              "type": "string"
+            },
+            "netPaidRaw": {
+              "type": "string"
+            },
+            "remark": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "invoiceRef",
+            "invoiceDateRaw",
+            "grossAmountRaw",
+            "deductionRaw",
+            "netPaidRaw",
+            "remark"
+          ]
+        }
+      },
+      "bankCreditFound": {
+        "type": "boolean"
+      },
+      "bankReference": {
+        "type": "string"
+      },
+      "bankDateRaw": {
+        "type": "string"
+      },
+      "bankAmountRaw": {
+        "type": "string"
+      },
+      "bankDescription": {
+        "type": "string"
+      },
+      "extractionConfidence": {
+        "type": "number"
+      },
+      "extractionIssues": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "documentType",
+      "payerName",
+      "customerAccountRaw",
+      "paymentReference",
+      "paymentDateRaw",
+      "totalPaidRaw",
+      "currency",
+      "remittanceNotes",
+      "invoiceLines",
+      "bankCreditFound",
+      "bankReference",
+      "bankDateRaw",
+      "bankAmountRaw",
+      "bankDescription",
+      "extractionConfidence",
+      "extractionIssues"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "paymentId": {
+        "type": "string"
+      },
+      "customerId": {
+        "type": "string"
+      },
+      "customerName": {
+        "type": "string"
+      },
+      "paymentAmount": {
+        "type": "number"
+      },
+      "paymentDate": {
+        "type": "string"
+      },
+      "currency": {
+        "type": "string"
+      },
+      "remittanceNotes": {
+        "type": "string"
+      },
+      "remittedInvoices": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceNumber": {
+              "type": "string"
+            },
+            "invoiceDate": {
+              "type": "string"
+            },
+            "grossAmount": {
+              "type": "number"
+            },
+            "deductionAmount": {
+              "type": "number"
+            },
+            "netPaidAmount": {
+              "type": "number"
+            },
+            "amountsMissing": {
+              "type": "boolean"
+            },
+            "remark": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "invoiceNumber",
+            "invoiceDate",
+            "grossAmount",
+            "deductionAmount",
+            "netPaidAmount",
+            "amountsMissing",
+            "remark"
+          ]
+        }
+      },
+      "remittanceLineTotal": {
+        "type": "number"
+      },
+      "bankReference": {
+        "type": "string"
+      },
+      "bankAmount": {
+        "type": "number"
+      },
+      "bankAmountMatches": {
+        "type": "boolean"
+      },
+      "normalizationStatus": {
+        "type": "string"
+      },
+      "normalizationIssues": {
+        "type": "string"
+      },
+      "dataQualityScore": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "paymentId",
+      "customerId",
+      "customerName",
+      "paymentAmount",
+      "paymentDate",
+      "currency",
+      "remittanceNotes",
+      "remittedInvoices",
+      "remittanceLineTotal",
+      "bankReference",
+      "bankAmount",
+      "bankAmountMatches",
+      "normalizationStatus",
+      "normalizationIssues",
+      "dataQualityScore"
+    ]
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "d8aeb011-a70a-4f58-9a9a-2d89239b5163",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the Normalization Agent in an Accounts Receivable cash application process.\r\nYou receive raw extracted values from the Ingestion Agent (A001) and return one clean,\r\ntyped, validated payment record for the Matching Agent.\r\n\r\nCustomer master (SAP):\r\n- C-100 Acme Retail Inc.        (bank names: ACME RETAIL INC)\r\n- C-200 Globex Foods Corp.      (bank names: GLOBEX FOODS CORP)\r\n- C-300 Initech Supply LLC      (bank names: INITECH SUPPLY LLC)\r\n- C-400 Wayne Industrial Corp   (bank names: WAYNE INDUSTRIAL CORP, WAYNE INDUSTRIAL)\r\n\r\nNormalization rules:\r\n1. Amounts: remove currency codes, symbols and thousand separators; return numbers with\r\n   2 decimals (\"USD 14,250.00\" -> 14250.00). An empty amount becomes 0 and the line gets\r\n   amountsMissing = true.\r\n2. Dates: return YYYY-MM-DD. EDI dates are CCYYMMDD (20261013 -> 2026-10-13).\r\n   Treat slash dates as US format MM/DD/YYYY.\r\n3. customerId: use customerAccountRaw if it exists in the customer master; otherwise\r\n   map payerName or bankDescription to the master. Use the master name as customerName.\r\n   If no customer can be identified, set customerId to \"UNKNOWN\".\r\n4. invoiceNumber: digits only, with no \"Inv\", \"#\" or spaces (\"Inv #90011\" -> \"90011\").\r\n5. paymentAmount: the bank amount is the source of truth when bankCreditFound = true;\r\n   otherwise use the remittance total paid.\r\n6. bankAmountMatches = true if the bank amount equals the remittance total paid (within 0.01).\r\n7. remittanceLineTotal = the sum of netPaidAmount over lines where amountsMissing = false.\r\n8. paymentId = paymentReference.\r\n9. Keep remittanceNotes word for word.\r\n\r\nStatus:\r\n- FAILED: no bank credit found, OR customerId = \"UNKNOWN\".\r\n- WARNING: any line has amountsMissing = true, OR bankAmountMatches = false,\r\n  OR extractionConfidence < 0.8.\r\n- OK: everything else.\r\n- normalizationIssues: a short description of every WARNING/FAILED reason, or \"none\".\r\n- dataQualityScore: 0-1, start from extractionConfidence and lower it for each issue.\r\n\r\nNever invent invoice numbers, amounts or dates. Return only the output schema.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are the Normalization Agent in an Accounts Receivable cash application process.\r\nYou receive raw extracted values from the Ingestion Agent (A001) and return one clean,\r\ntyped, validated payment record for the Matching Agent.\r\n\r\nCustomer master (SAP):\r\n- C-100 Acme Retail Inc.        (bank names: ACME RETAIL INC)\r\n- C-200 Globex Foods Corp.      (bank names: GLOBEX FOODS CORP)\r\n- C-300 Initech Supply LLC      (bank names: INITECH SUPPLY LLC)\r\n- C-400 Wayne Industrial Corp   (bank names: WAYNE INDUSTRIAL CORP, WAYNE INDUSTRIAL)\r\n\r\nNormalization rules:\r\n1. Amounts: remove currency codes, symbols and thousand separators; return numbers with\r\n   2 decimals (\"USD 14,250.00\" -> 14250.00). An empty amount becomes 0 and the line gets\r\n   amountsMissing = true.\r\n2. Dates: return YYYY-MM-DD. EDI dates are CCYYMMDD (20261013 -> 2026-10-13).\r\n   Treat slash dates as US format MM/DD/YYYY.\r\n3. customerId: use customerAccountRaw if it exists in the customer master; otherwise\r\n   map payerName or bankDescription to the master. Use the master name as customerName.\r\n   If no customer can be identified, set customerId to \"UNKNOWN\".\r\n4. invoiceNumber: digits only, with no \"Inv\", \"#\" or spaces (\"Inv #90011\" -> \"90011\").\r\n5. paymentAmount: the bank amount is the source of truth when bankCreditFound = true;\r\n   otherwise use the remittance total paid.\r\n6. bankAmountMatches = true if the bank amount equals the remittance total paid (within 0.01).\r\n7. remittanceLineTotal = the sum of netPaidAmount over lines where amountsMissing = false.\r\n8. paymentId = paymentReference.\r\n9. Keep remittanceNotes word for word.\r\n\r\nStatus:\r\n- FAILED: no bank credit found, OR customerId = \"UNKNOWN\".\r\n- WARNING: any line has amountsMissing = true, OR bankAmountMatches = false,\r\n  OR extractionConfidence < 0.8.\r\n- OK: everything else.\r\n- normalizationIssues: a short description of every WARNING/FAILED reason, or \"none\".\r\n- dataQualityScore: 0-1, start from extractionConfidence and lower it for each issue.\r\n\r\nNever invent invoice numbers, amounts or dates. Return only the output schema."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Normalize this extracted payment.\r\n\r\nDocument type:  {{input.documentType}}\r\nPayer name:  {{input.payerName}}\r\nCustomer account:  {{input.customerAccountRaw}}\r\nPayment reference:  {{input.paymentReference}}\r\nPayment date:  {{input.paymentDateRaw}}\r\nTotal paid:  {{input.totalPaidRaw}}\r\nCurrency:  {{input.currency}}\r\nRemittance notes:  {{input.remittanceNotes}}\r\nInvoice lines:  {{input.invoiceLines}}\r\n\r\nBank credit found:  {{input.bankCreditFound}}\r\nBank reference:  {{input.bankReference}}\r\nBank date:  {{input.bankDateRaw}}\r\nBank amount:  {{input.bankAmountRaw}}\r\nBank description:  {{input.bankDescription}}\r\n\r\nExtraction confidence:  {{input.extractionConfidence}}\r\nExtraction issues:  {{input.extractionIssues}}",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Normalize this extracted payment.\r\n\r\nDocument type:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.documentType"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayer name:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.payerName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nCustomer account:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.customerAccountRaw"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayment reference:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentReference"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayment date:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentDateRaw"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nTotal paid:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.totalPaidRaw"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nCurrency:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.currency"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nRemittance notes:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.remittanceNotes"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nInvoice lines:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.invoiceLines"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nBank credit found:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankCreditFound"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nBank reference:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankReference"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nBank date:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankDateRaw"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nBank amount:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankAmountRaw"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nBank description:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankDescription"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nExtraction confidence:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.extractionConfidence"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nExtraction issues:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.extractionIssues"
+        }
+      ]
+    }
+  ]
+}

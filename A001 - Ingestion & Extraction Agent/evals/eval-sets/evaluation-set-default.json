@@ -1,0 +1,143 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "77a603b3-1c26-4185-8531-4a1cba7145a1",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "32435925-50b0-4cd1-b228-03aa0c7bf439"
+  ],
+  "evaluations": [
+    {
+      "id": "2d285ce8-35bd-4c30-a6c6-242530ead031",
+      "name": "Debug Run 19/10/2026, 11:40:26 pm",
+      "inputs": {
+        "sourceType": "REMITTANCE_PDF",
+        "documentContent": "text of the remittance document",
+        "bankStatementContent": "bank statement CSV text"
+      },
+      "expectedOutput": {
+        "documentType": "REMITTANCE_PDF",
+        "payerName": "",
+        "customerAccountRaw": "",
+        "paymentReference": "",
+        "paymentDateRaw": "",
+        "totalPaidRaw": "",
+        "currency": "",
+        "remittanceNotes": "",
+        "invoiceLines": [],
+        "bankCreditFound": false,
+        "bankReference": "",
+        "bankDateRaw": "",
+        "bankAmountRaw": "",
+        "bankDescription": "",
+        "extractionConfidence": 0,
+        "extractionIssues": "Remittance document and bank statement content were not provided; both contain placeholder text."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "77a603b3-1c26-4185-8531-4a1cba7145a1",
+      "createdAt": "2026-10-19T18:10:26.044Z",
+      "updatedAt": "2026-10-19T18:10:26.044Z",
+      "source": "firstSuccessfulRun"
+    },
+    {
+      "id": "f6de867e-ecb1-493b-ad23-07ea4e8ec6b3",
+      "name": "From Agent run - A001 - Ingestion & Extraction Agent",
+      "inputs": {
+        "sourceType": "EDI_820",
+        "documentContent": "ISA*00*          *00*          *ZZ*WAYNEIND       *ZZ*DEMOCORP       *261013*0930*U*00401*000000101*0*P*>~\nGS*RA*WAYNEIND*DEMOCORP*20261013*0930*101*X*004010~\nST*820*0001~\nBPR*C*8500*C*ACH*CCP*01*121000248*DA*4120000001*1234567890**01*121000248*DA*9876543210*20261013~\nTRN*1*PMT-1000*1234567890~\nREF*CR*C-400~\nDTM*097*20261013~\nN1*PR*WAYNE INDUSTRIAL CORP~\nN1*PE*DEMOCORP USA INC~\nENT*1~\nRMR*IV*90030**8500*8500~\nDTM*003*20260925~\nSE*12*0001~\nGE*1*101~\nIEA*1*000000101~\n",
+        "bankStatementContent": "Date,Account,Transaction Type,Amount,Currency,Description,Bank Reference,Customer Reference\n2026-10-08,WF-4120000001,ACH CREDIT,9800.00,USD,ACME RETAIL INC CCD PMT,WF26100800117,PMT-1001\n2026-10-12,WF-4120000001,ACH CREDIT,14250.00,USD,GLOBEX FOODS CORP CCD PMT,WF26101200342,PMT-1002\n2026-10-13,WF-4120000001,ACH CREDIT,8500.00,USD,WAYNE INDUSTRIAL CTX 820,WF26101300056,PMT-1000\n2026-10-14,WF-4120000001,ACH CREDIT,21400.00,USD,INITECH SUPPLY LLC CCD,WF26101400219,PMT-1003\n2026-10-14,WF-4120000001,SERVICE FEE,-45.00,USD,ACH MONTHLY SERVICE FEE,WF26101400901,\n"
+      },
+      "expectedOutput": {
+        "documentType": "EDI_820",
+        "payerName": "WAYNE INDUSTRIAL CORP",
+        "customerAccountRaw": "C-400",
+        "paymentReference": "PMT-1000",
+        "paymentDateRaw": "20261013",
+        "totalPaidRaw": "8500",
+        "currency": "",
+        "remittanceNotes": "RMR*IV*90030**8500*8500",
+        "invoiceLines": [
+          {
+            "invoiceRef": "90030",
+            "invoiceDateRaw": "20260925",
+            "grossAmountRaw": "8500",
+            "deductionRaw": "",
+            "netPaidRaw": "8500",
+            "remark": ""
+          }
+        ],
+        "bankCreditFound": true,
+        "bankReference": "WF26101300056",
+        "bankDateRaw": "2026-10-13",
+        "bankAmountRaw": "8500.00",
+        "bankDescription": "WAYNE INDUSTRIAL CTX 820",
+        "extractionConfidence": 1,
+        "extractionIssues": "none"
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "77a603b3-1c26-4185-8531-4a1cba7145a1",
+      "createdAt": "2026-10-19T18:12:20.866Z",
+      "updatedAt": "2026-10-19T18:12:20.866Z",
+      "source": "debugRun"
+    },
+    {
+      "id": "51067cd8-c7b0-4c34-aacd-c0e3a5715051",
+      "name": "From Agent run - A001 - Ingestion & Extraction Agent",
+      "inputs": {
+        "sourceType": "REMITTANCE_PDF",
+        "documentContent": "Globex Foods Corp.\n88 Harbor Blvd, Oakland, CA 94607\nREMITTANCE ADVICE\n   Payee                             DemoCorp USA Inc.\n   Customer Account #                C-200\n   Payment Reference                 PMT-1002\n   Payment Date                      2026-10-12\n   Payment Method                    ACH - Wells Fargo\n   Total Paid                        USD 14,250.00\nInvoice #        Inv Date           Gross Amt        Deduction        Net Paid          Remarks\n90011            2026-09-20              15,000.00          750.00        14,250.00     Promo PRM-4471\nTOTAL                                    15,000.00          750.00        14,250.00\nInv 90011 paid 15000 less 750 promo deal PRM-4471 Q3 display allowance as agreed with your sales rep.\nPlease direct questions regarding this remittance to accounts.payable@globex-demo.com\nDEMO DOCUMENT - FICTITIOUS DATA FOR UIPATH MAESTRO POC",
+        "bankStatementContent": "Date,Account,Transaction Type,Amount,Currency,Description,Bank Reference,Customer Reference\n2026-10-08,WF-4120000001,ACH CREDIT,9800.00,USD,ACME RETAIL INC CCD PMT,WF26100800117,PMT-1001\n2026-10-12,WF-4120000001,ACH CREDIT,14250.00,USD,GLOBEX FOODS CORP CCD PMT,WF26101200342,PMT-1002\n2026-10-13,WF-4120000001,ACH CREDIT,8500.00,USD,WAYNE INDUSTRIAL CTX 820,WF26101300056,PMT-1000\n2026-10-14,WF-4120000001,ACH CREDIT,21400.00,USD,INITECH SUPPLY LLC CCD,WF26101400219,PMT-1003\n2026-10-14,WF-4120000001,SERVICE FEE,-45.00,USD,ACH MONTHLY SERVICE FEE,WF26101400901,\n"
+      },
+      "expectedOutput": {
+        "documentType": "REMITTANCE_PDF",
+        "payerName": "Globex Foods Corp.",
+        "customerAccountRaw": "C-200",
+        "paymentReference": "PMT-1002",
+        "paymentDateRaw": "2026-10-12",
+        "totalPaidRaw": "USD 14,250.00",
+        "currency": "USD",
+        "remittanceNotes": "Inv 90011 paid 15000 less 750 promo deal PRM-4471 Q3 display allowance as agreed with your sales rep.",
+        "invoiceLines": [
+          {
+            "invoiceRef": "90011",
+            "invoiceDateRaw": "2026-09-20",
+            "grossAmountRaw": "15,000.00",
+            "deductionRaw": "750.00",
+            "netPaidRaw": "14,250.00",
+            "remark": "Promo PRM-4471"
+          }
+        ],
+        "bankCreditFound": true,
+        "bankReference": "WF26101200342",
+        "bankDateRaw": "2026-10-12",
+        "bankAmountRaw": "14250.00",
+        "bankDescription": "GLOBEX FOODS CORP CCD PMT",
+        "extractionConfidence": 1,
+        "extractionIssues": "none"
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "77a603b3-1c26-4185-8531-4a1cba7145a1",
+      "createdAt": "2026-10-19T18:16:47.114Z",
+      "updatedAt": "2026-10-19T18:16:47.114Z",
+      "source": "debugRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-10-05T13:29:53.811Z",
+  "updatedAt": "2026-10-19T18:16:47.114Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

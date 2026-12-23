@@ -1,0 +1,215 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "50ac1f86-7776-448b-930e-2019ad9cc06b",
+      "input": {
+        "type": "object",
+        "properties": {
+          "documentType": {
+            "type": "string"
+          },
+          "payerName": {
+            "type": "string"
+          },
+          "customerAccountRaw": {
+            "type": "string"
+          },
+          "paymentReference": {
+            "type": "string"
+          },
+          "paymentDateRaw": {
+            "type": "string"
+          },
+          "totalPaidRaw": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "remittanceNotes": {
+            "type": "string"
+          },
+          "invoiceLines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "invoiceRef": {
+                  "type": "string"
+                },
+                "invoiceDateRaw": {
+                  "type": "string"
+                },
+                "grossAmountRaw": {
+                  "type": "string"
+                },
+                "deductionRaw": {
+                  "type": "string"
+                },
+                "netPaidRaw": {
+                  "type": "string"
+                },
+                "remark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "invoiceRef",
+                "invoiceDateRaw",
+                "grossAmountRaw",
+                "deductionRaw",
+                "netPaidRaw",
+                "remark"
+              ]
+            }
+          },
+          "bankCreditFound": {
+            "type": "boolean"
+          },
+          "bankReference": {
+            "type": "string"
+          },
+          "bankDateRaw": {
+            "type": "string"
+          },
+          "bankAmountRaw": {
+            "type": "string"
+          },
+          "bankDescription": {
+            "type": "string"
+          },
+          "extractionConfidence": {
+            "type": "number"
+          },
+          "extractionIssues": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentType",
+          "payerName",
+          "customerAccountRaw",
+          "paymentReference",
+          "paymentDateRaw",
+          "totalPaidRaw",
+          "currency",
+          "remittanceNotes",
+          "invoiceLines",
+          "bankCreditFound",
+          "bankReference",
+          "bankDateRaw",
+          "bankAmountRaw",
+          "bankDescription",
+          "extractionConfidence",
+          "extractionIssues"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "paymentAmount": {
+            "type": "number"
+          },
+          "paymentDate": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "remittanceNotes": {
+            "type": "string"
+          },
+          "remittedInvoices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "invoiceNumber": {
+                  "type": "string"
+                },
+                "invoiceDate": {
+                  "type": "string"
+                },
+                "grossAmount": {
+                  "type": "number"
+                },
+                "deductionAmount": {
+                  "type": "number"
+                },
+                "netPaidAmount": {
+                  "type": "number"
+                },
+                "amountsMissing": {
+                  "type": "boolean"
+                },
+                "remark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "invoiceNumber",
+                "invoiceDate",
+                "grossAmount",
+                "deductionAmount",
+                "netPaidAmount",
+                "amountsMissing",
+                "remark"
+              ]
+            }
+          },
+          "remittanceLineTotal": {
+            "type": "number"
+          },
+          "bankReference": {
+            "type": "string"
+          },
+          "bankAmount": {
+            "type": "number"
+          },
+          "bankAmountMatches": {
+            "type": "boolean"
+          },
+          "normalizationStatus": {
+            "type": "string"
+          },
+          "normalizationIssues": {
+            "type": "string"
+          },
+          "dataQualityScore": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "paymentId",
+          "customerId",
+          "customerName",
+          "paymentAmount",
+          "paymentDate",
+          "currency",
+          "remittanceNotes",
+          "remittedInvoices",
+          "remittanceLineTotal",
+          "bankReference",
+          "bankAmount",
+          "bankAmountMatches",
+          "normalizationStatus",
+          "normalizationIssues",
+          "dataQualityScore"
+        ]
+      }
+    }
+  ]
+}

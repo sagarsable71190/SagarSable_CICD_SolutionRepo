@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "A002 - Normalization Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "1fc6475b-36c4-44f0-be5b-2d18b5c0a189",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "A002 - Normalization Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "6fa71c79-c0f4-499c-9738-c3e7ab0ae5f6"
+  }
+}

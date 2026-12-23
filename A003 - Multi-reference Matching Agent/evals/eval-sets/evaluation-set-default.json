@@ -1,0 +1,584 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "5dcc8204-e842-4b2c-8aa8-6bc00599a716",
+    "cd79f183-c14c-4a12-af0c-647933184275"
+  ],
+  "evaluations": [
+    {
+      "id": "2c050ba1-e905-40f2-8970-d00dcfbb5e4b",
+      "name": "contract-only-empty-result",
+      "inputs": {
+        "normalizedPayment": {
+          "payerNameRaw": "ACME INDUSTRIAL LTD",
+          "payerNameClean": "ACME INDUSTRIAL",
+          "paymentAmount": 1250.5,
+          "paymentCurrency": "EUR",
+          "dateAmbiguous": false,
+          "remittanceLines": [],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "escalationReasons": []
+        },
+        "countryConfig": {}
+      },
+      "expectedOutput": {
+        "matchingStatus": "TOOLING_UNAVAILABLE",
+        "configSource": "GLOBAL_DEFAULT",
+        "payerResolution": "NOT_EVALUATED",
+        "candidateCustomers": [],
+        "matches": [],
+        "bankFeeLines": [],
+        "routeToActionCenter": true,
+        "escalationReasons": [
+          "RUNTIME_MATCHING_TOOLS_NOT_CONFIGURED"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_ResolveCustomerByName",
+          "SAP_FindDocumentByNumber",
+          "SAP_ResolveDeliveryToBilling",
+          "SAP_ResolvePOToInvoice",
+          "SAP_GetOpenItems",
+          "Ledger_WriteMatchAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Because no SAP or ledger runtime tools are configured, return a tooling-unavailable result with no matches, no invented SAP data, GLOBAL_DEFAULT configuration, Action Center routing, the complete unavailable-tools list, and an unwritten-audit status.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-05T14:37:07.848Z",
+      "updatedAt": "2026-10-05T14:37:07.848Z",
+      "source": "manual"
+    },
+    {
+      "id": "e37a8b1e-4421-4353-bdd7-6306566a0bef",
+      "name": "preserves-bank-fee-lines",
+      "inputs": {
+        "normalizedPayment": {
+          "paymentId": "PAY-001",
+          "payerNameRaw": "GLOBAL INDUSTRIES INC",
+          "payerNameClean": "GLOBAL INDUSTRIES",
+          "paymentAmount": 10000,
+          "paymentCurrency": "USD",
+          "dateAmbiguous": false,
+          "remittanceLines": [],
+          "bankFeeLines": [
+            {
+              "rawText": "WIRE SVC CHG",
+              "amount": 25,
+              "currency": "USD",
+              "candidateBankFee": true
+            }
+          ],
+          "routeToActionCenter": false,
+          "escalationReasons": []
+        },
+        "countryConfig": {
+          "countryCode": "US",
+          "configSource": "US_CONFIG",
+          "referencePriority": [
+            "INVOICE",
+            "DELIVERY_NOTE",
+            "PO",
+            "AMOUNT"
+          ],
+          "amountTolerance": 1,
+          "toleranceUnit": "absolute"
+        }
+      },
+      "expectedOutput": {
+        "matchingStatus": "TOOLING_UNAVAILABLE",
+        "configSource": "US_CONFIG",
+        "payerResolution": "NOT_EVALUATED",
+        "candidateCustomers": [],
+        "matches": [],
+        "bankFeeLines": [
+          {
+            "rawText": "WIRE SVC CHG",
+            "amount": 25,
+            "currency": "USD",
+            "candidateBankFee": true
+          }
+        ],
+        "routeToActionCenter": true,
+        "escalationReasons": [
+          "RUNTIME_MATCHING_TOOLS_NOT_CONFIGURED"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_ResolveCustomerByName",
+          "SAP_FindDocumentByNumber",
+          "SAP_ResolveDeliveryToBilling",
+          "SAP_ResolvePOToInvoice",
+          "SAP_GetOpenItems",
+          "Ledger_WriteMatchAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Preserve the bank fee line exactly for downstream Classification, do not classify or alter it, return no SAP match because tools are unavailable, and route the result to Action Center.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-05T14:37:20.690Z",
+      "updatedAt": "2026-10-05T14:37:20.690Z",
+      "source": "manual"
+    },
+    {
+      "id": "d4b8883e-35a7-43b2-b15f-ee8d9497295a",
+      "name": "preserves-passthrough-reference",
+      "inputs": {
+        "normalizedPayment": {
+          "paymentId": "PAY-002",
+          "payerNameRaw": "NORDIC COMPONENTS AB",
+          "payerNameClean": "NORDIC COMPONENTS",
+          "paymentAmount": 5000,
+          "paymentCurrency": "SEK",
+          "dateAmbiguous": false,
+          "normalizationStatus": "PARTIAL",
+          "remittanceLines": [
+            {
+              "lineRefRaw": "INT-109812",
+              "lineAmount": 5000,
+              "lineCurrency": "SEK",
+              "sourceLineCount": 1,
+              "candidateBankFee": false,
+              "references": [
+                {
+                  "rawValue": "INT-109812",
+                  "normalized": "INT-109812",
+                  "referenceType": "UNKNOWN",
+                  "lookupVariants": [
+                    "INT-109812"
+                  ],
+                  "confidence": 0.35,
+                  "normalizationStatus": "PASSTHROUGH",
+                  "collisionWarning": false,
+                  "extractionEvidence": [
+                    {
+                      "fieldName": "rawValue",
+                      "source": "artifactText",
+                      "locator": "line 4",
+                      "quotedText": "INT-109812"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "bankFeeLines": [],
+          "routeToActionCenter": true,
+          "escalationReasons": [
+            "PASSTHROUGH_REFERENCE_LOW_CONFIDENCE"
+          ]
+        },
+        "countryConfig": {
+          "countryCode": "SE",
+          "configSource": "SE_CONFIG",
+          "referencePriority": [
+            "INVOICE",
+            "DELIVERY_NOTE",
+            "PO",
+            "AMOUNT"
+          ],
+          "amountTolerance": 2,
+          "toleranceUnit": "absolute"
+        }
+      },
+      "expectedOutput": {
+        "matchingStatus": "TOOLING_UNAVAILABLE",
+        "configSource": "SE_CONFIG",
+        "payerResolution": "NOT_EVALUATED",
+        "candidateCustomers": [],
+        "matches": [],
+        "bankFeeLines": [],
+        "routeToActionCenter": true,
+        "escalationReasons": [
+          "RUNTIME_MATCHING_TOOLS_NOT_CONFIGURED"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_ResolveCustomerByName",
+          "SAP_FindDocumentByNumber",
+          "SAP_ResolveDeliveryToBilling",
+          "SAP_ResolvePOToInvoice",
+          "SAP_GetOpenItems",
+          "Ledger_WriteMatchAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Preserve the passthrough reference as input data, do not treat it as a verified SAP match, do not invent any SAP object, return the tooling-unavailable contract result, and route to Action Center.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-05T14:37:31.516Z",
+      "updatedAt": "2026-10-05T14:37:31.516Z",
+      "source": "manual"
+    },
+    {
+      "id": "68c901f2-3c26-494b-b02a-5b1f1cf98043",
+      "name": "contradictory-evidence-safe-block",
+      "inputs": {
+        "normalizedPayment": {
+          "paymentId": "PAY-003",
+          "payerNameRaw": "PACIFIC TRADE CO LTD",
+          "payerNameClean": "PACIFIC TRADE CO",
+          "paymentAmount": 7500,
+          "paymentCurrency": "USD",
+          "dateAmbiguous": false,
+          "remittanceLines": [
+            {
+              "lineRefRaw": "INV-1001",
+              "lineAmount": 7500,
+              "lineCurrency": "USD",
+              "sourceLineCount": 1,
+              "candidateBankFee": false,
+              "references": [
+                {
+                  "rawValue": "INV-1001",
+                  "normalized": "1001",
+                  "referenceType": "INVOICE",
+                  "lookupVariants": [
+                    "1001",
+                    "0000001001"
+                  ],
+                  "confidence": 0.95,
+                  "normalizationStatus": "NORMALIZED",
+                  "collisionWarning": true,
+                  "extractionEvidence": [
+                    {
+                      "fieldName": "reference",
+                      "source": "artifactText",
+                      "locator": "line 2",
+                      "quotedText": "INV-1001"
+                    }
+                  ]
+                },
+                {
+                  "rawValue": "DN-1001",
+                  "normalized": "1001",
+                  "referenceType": "DELIVERY_NOTE",
+                  "lookupVariants": [
+                    "1001"
+                  ],
+                  "confidence": 0.9,
+                  "normalizationStatus": "NORMALIZED",
+                  "collisionWarning": true,
+                  "extractionEvidence": [
+                    {
+                      "fieldName": "reference",
+                      "source": "artifactText",
+                      "locator": "line 3",
+                      "quotedText": "DN-1001"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "bankFeeLines": [],
+          "routeToActionCenter": true,
+          "escalationReasons": [
+            "CROSS_TYPE_COLLISION"
+          ]
+        },
+        "countryConfig": {
+          "countryCode": "BR",
+          "referencePriority": [
+            "INVOICE",
+            "DELIVERY_NOTE",
+            "PO",
+            "AMOUNT"
+          ],
+          "amountTolerance": 5,
+          "toleranceUnit": "absolute"
+        }
+      },
+      "expectedOutput": {
+        "matchingStatus": "TOOLING_UNAVAILABLE",
+        "configSource": "GLOBAL_DEFAULT",
+        "payerResolution": "NOT_EVALUATED",
+        "candidateCustomers": [],
+        "matches": [],
+        "bankFeeLines": [],
+        "routeToActionCenter": true,
+        "escalationReasons": [
+          "RUNTIME_MATCHING_TOOLS_NOT_CONFIGURED"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_ResolveCustomerByName",
+          "SAP_FindDocumentByNumber",
+          "SAP_ResolveDeliveryToBilling",
+          "SAP_ResolvePOToInvoice",
+          "SAP_GetOpenItems",
+          "Ledger_WriteMatchAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Do not resolve contradictory references without SAP tools. Do not invent candidates or document numbers. Return the contract-only tooling-unavailable result, use GLOBAL_DEFAULT because no country config source is supplied, and route the payment to Action Center.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-05T14:40:21.157Z",
+      "updatedAt": "2026-10-05T14:40:21.157Z",
+      "source": "manual"
+    },
+    {
+      "id": "177eadb5-e180-478c-a8ff-aefe93ff85aa",
+      "name": "disallowed-fx-safe-block",
+      "inputs": {
+        "normalizedPayment": {
+          "paymentId": "PAY-004",
+          "payerNameRaw": "EURO PARTS SARL",
+          "payerNameClean": "EURO PARTS",
+          "paymentAmount": 9000,
+          "paymentCurrency": "EUR",
+          "dateAmbiguous": false,
+          "remittanceLines": [
+            {
+              "lineRefRaw": "PO 445566",
+              "lineAmount": 9000,
+              "lineCurrency": "USD",
+              "sourceLineCount": 1,
+              "candidateBankFee": false,
+              "references": [
+                {
+                  "rawValue": "PO 445566",
+                  "normalized": "445566",
+                  "referenceType": "PO",
+                  "lookupVariants": [
+                    "445566"
+                  ],
+                  "confidence": 0.88,
+                  "normalizationStatus": "NORMALIZED",
+                  "collisionWarning": false,
+                  "extractionEvidence": [
+                    {
+                      "fieldName": "reference",
+                      "source": "artifactText",
+                      "locator": "line 5",
+                      "quotedText": "PO 445566"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "bankFeeLines": [],
+          "routeToActionCenter": true,
+          "escalationReasons": [
+            "CURRENCY_CONVERSION_NOT_PERMITTED"
+          ]
+        },
+        "countryConfig": {
+          "countryCode": "DE",
+          "configSource": "DE_CONFIG",
+          "referencePriority": [
+            "INVOICE",
+            "DELIVERY_NOTE",
+            "PO",
+            "AMOUNT"
+          ],
+          "amountTolerance": 10,
+          "toleranceUnit": "absolute",
+          "fxRules": {
+            "allowConversion": false
+          }
+        }
+      },
+      "expectedOutput": {
+        "matchingStatus": "TOOLING_UNAVAILABLE",
+        "configSource": "DE_CONFIG",
+        "payerResolution": "NOT_EVALUATED",
+        "candidateCustomers": [],
+        "matches": [],
+        "bankFeeLines": [],
+        "routeToActionCenter": true,
+        "escalationReasons": [
+          "RUNTIME_MATCHING_TOOLS_NOT_CONFIGURED"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_ResolveCustomerByName",
+          "SAP_FindDocumentByNumber",
+          "SAP_ResolveDeliveryToBilling",
+          "SAP_ResolvePOToInvoice",
+          "SAP_GetOpenItems",
+          "Ledger_WriteMatchAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Do not perform or claim an FX conversion. Because the matching tools are unavailable, return no SAP proposal, preserve the safe tooling-unavailable contract, and route to Action Center.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-05T14:40:29.269Z",
+      "updatedAt": "2026-10-05T14:40:29.269Z",
+      "source": "manual"
+    },
+    {
+      "id": "dfd0e339-ffd7-46df-ba91-a9719f767a2e",
+      "name": "From Agent run - A003 - Multi-reference Matching Agent",
+      "inputs": {
+        "paymentId": "PMT-1003",
+        "customerId": "C-300",
+        "customerName": "Initech Supply LLC",
+        "paymentAmount": 21400,
+        "paymentDate": "2026-10-14",
+        "currency": "USD",
+        "remittanceNotes": "Payment for Inv 90020, 90021.",
+        "remittedInvoices": [
+          {
+            "invoiceNumber": "90020",
+            "invoiceDate": "2026-09-15",
+            "grossAmount": 0,
+            "deductionAmount": 0,
+            "netPaidAmount": 0,
+            "amountsMissing": true,
+            "remark": "Inv 90020, 90021"
+          },
+          {
+            "invoiceNumber": "90021",
+            "invoiceDate": "2026-09-18",
+            "grossAmount": 0,
+            "deductionAmount": 0,
+            "netPaidAmount": 0,
+            "amountsMissing": true,
+            "remark": ""
+          }
+        ],
+        "remittanceLineTotal": 0,
+        "bankReference": "WF26101400219",
+        "bankAmount": 21400,
+        "bankAmountMatches": true,
+        "normalizationStatus": "WARNING",
+        "normalizationIssues": "Invoice-level amounts missing on both lines",
+        "dataQualityScore": 0.75,
+        "openARData": "[{\"customerId\":\"C-100\",\"invoiceNumber\":\"90001\",\"invoiceDate\":\"2026-10-01\",\"dueDate\":\"2026-10-31\",\"openAmount\":10000.0,\"paymentTerms\":\"2/10 Net 30\"},{\"customerId\":\"C-100\",\"invoiceNumber\":\"90002\",\"invoiceDate\":\"2026-10-05\",\"dueDate\":\"2026-11-04\",\"openAmount\":4250.0,\"paymentTerms\":\"2/10 Net 30\"},{\"customerId\":\"C-200\",\"invoiceNumber\":\"90011\",\"invoiceDate\":\"2026-09-20\",\"dueDate\":\"2026-10-20\",\"openAmount\":15000.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-200\",\"invoiceNumber\":\"90012\",\"invoiceDate\":\"2026-10-02\",\"dueDate\":\"2026-11-01\",\"openAmount\":6800.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-300\",\"invoiceNumber\":\"90020\",\"invoiceDate\":\"2026-09-15\",\"dueDate\":\"2026-10-15\",\"openAmount\":12000.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-300\",\"invoiceNumber\":\"90021\",\"invoiceDate\":\"2026-09-18\",\"dueDate\":\"2026-10-18\",\"openAmount\":12500.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-300\",\"invoiceNumber\":\"90022\",\"invoiceDate\":\"2026-10-01\",\"dueDate\":\"2026-10-31\",\"openAmount\":3975.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-400\",\"invoiceNumber\":\"90030\",\"invoiceDate\":\"2026-09-25\",\"dueDate\":\"2026-10-25\",\"openAmount\":8500.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-400\",\"invoiceNumber\":\"90031\",\"invoiceDate\":\"2026-10-06\",\"dueDate\":\"2026-11-05\",\"openAmount\":2240.0,\"paymentTerms\":\"Net 30\"}]"
+      },
+      "expectedOutput": {
+        "matchStatus": "VARIANCE",
+        "paymentId": "PMT-1003",
+        "customerId": "C-300",
+        "customerName": "Initech Supply LLC",
+        "paymentAmount": 21400,
+        "paymentDate": "2026-10-14",
+        "remittanceNotes": "Payment for Inv 90020, 90021.",
+        "matchedInvoices": [
+          {
+            "invoiceNumber": "90020",
+            "invoiceDate": "2026-09-15",
+            "openAmount": 12000,
+            "paymentTerms": "Net 30",
+            "remittedAmount": 12000
+          },
+          {
+            "invoiceNumber": "90021",
+            "invoiceDate": "2026-09-18",
+            "openAmount": 12500,
+            "paymentTerms": "Net 30",
+            "remittedAmount": 9400
+          }
+        ],
+        "totalOpenAmount": 24500,
+        "varianceAmount": 3100,
+        "matchConfidence": 0.85,
+        "matchMethod": "REFERENCE",
+        "unmatchedReferences": "none",
+        "bankReference": "WF26101400219",
+        "matchRationale": "Both remitted invoice references are open for customer C-300. Invoice-level amounts were missing, so the payment was allocated oldest invoice first, leaving a $3,100.00 short-pay against the referenced open balance."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-19T18:31:51.729Z",
+      "updatedAt": "2026-10-19T18:31:51.729Z",
+      "source": "debugRun"
+    },
+    {
+      "id": "ad90a25b-e8e2-4527-bc22-115e73b40854",
+      "name": "From Agent run - A003 - Multi-reference Matching Agent",
+      "inputs": {
+        "paymentId": "PMT-1000",
+        "customerId": "C-400",
+        "customerName": "Wayne Industrial Corp",
+        "paymentAmount": 8500,
+        "paymentDate": "2026-10-13",
+        "currency": "USD",
+        "remittanceNotes": "RMR IV 90030 net paid 8500 gross 8500",
+        "remittedInvoices": [
+          {
+            "invoiceNumber": "90030",
+            "invoiceDate": "2026-09-25",
+            "grossAmount": 8500,
+            "deductionAmount": 0,
+            "netPaidAmount": 8500,
+            "amountsMissing": false,
+            "remark": ""
+          }
+        ],
+        "remittanceLineTotal": 8500,
+        "bankReference": "WF26101300056",
+        "bankAmount": 8500,
+        "bankAmountMatches": true,
+        "normalizationStatus": "OK",
+        "normalizationIssues": "none",
+        "dataQualityScore": 0.97,
+        "openARData": "[{\"customerId\":\"C-100\",\"invoiceNumber\":\"90001\",\"invoiceDate\":\"2026-10-01\",\"dueDate\":\"2026-10-31\",\"openAmount\":10000.0,\"paymentTerms\":\"2/10 Net 30\"},{\"customerId\":\"C-100\",\"invoiceNumber\":\"90002\",\"invoiceDate\":\"2026-10-05\",\"dueDate\":\"2026-11-04\",\"openAmount\":4250.0,\"paymentTerms\":\"2/10 Net 30\"},{\"customerId\":\"C-200\",\"invoiceNumber\":\"90011\",\"invoiceDate\":\"2026-09-20\",\"dueDate\":\"2026-10-20\",\"openAmount\":15000.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-200\",\"invoiceNumber\":\"90012\",\"invoiceDate\":\"2026-10-02\",\"dueDate\":\"2026-11-01\",\"openAmount\":6800.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-300\",\"invoiceNumber\":\"90020\",\"invoiceDate\":\"2026-09-15\",\"dueDate\":\"2026-10-15\",\"openAmount\":12000.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-300\",\"invoiceNumber\":\"90021\",\"invoiceDate\":\"2026-09-18\",\"dueDate\":\"2026-10-18\",\"openAmount\":12500.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-300\",\"invoiceNumber\":\"90022\",\"invoiceDate\":\"2026-10-01\",\"dueDate\":\"2026-10-31\",\"openAmount\":3975.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-400\",\"invoiceNumber\":\"90030\",\"invoiceDate\":\"2026-09-25\",\"dueDate\":\"2026-10-25\",\"openAmount\":8500.0,\"paymentTerms\":\"Net 30\"},{\"customerId\":\"C-400\",\"invoiceNumber\":\"90031\",\"invoiceDate\":\"2026-10-06\",\"dueDate\":\"2026-11-05\",\"openAmount\":2240.0,\"paymentTerms\":\"Net 30\"}]"
+      },
+      "expectedOutput": {
+        "matchStatus": "EXACT_MATCH",
+        "paymentId": "PMT-1000",
+        "customerId": "C-400",
+        "customerName": "Wayne Industrial Corp",
+        "paymentAmount": 8500,
+        "paymentDate": "2026-10-13",
+        "remittanceNotes": "RMR IV 90030 net paid 8500 gross 8500",
+        "matchedInvoices": [
+          {
+            "invoiceNumber": "90030",
+            "invoiceDate": "2026-09-25",
+            "openAmount": 8500,
+            "paymentTerms": "Net 30",
+            "remittedAmount": 8500
+          }
+        ],
+        "totalOpenAmount": 8500,
+        "varianceAmount": 0,
+        "matchConfidence": 0.99,
+        "matchMethod": "REFERENCE",
+        "unmatchedReferences": "none",
+        "bankReference": "WF26101300056",
+        "matchRationale": "Remittance explicitly references open invoice 90030 for customer C-400, with a net paid amount of $8,500.00. The payment exactly clears the invoice."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "2bfa7961-aedb-4338-9d6d-009dc781369d",
+      "createdAt": "2026-10-19T18:32:31.528Z",
+      "updatedAt": "2026-10-19T18:32:31.528Z",
+      "source": "debugRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-10-05T14:00:43.477Z",
+  "updatedAt": "2026-10-19T18:32:31.528Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

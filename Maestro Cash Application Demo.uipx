@@ -1,0 +1,49 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "b989befa-17af-4092-3918-08df2075332d",
+  "SolutionName": "Maestro Cash Application Demo",
+  "Projects": [
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "R001 - Remittance Data Extraction/project.uiproj",
+      "Id": "b4ebe4da-ecba-4105-86bb-e70b056f318e"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "A005 - Sample/project.uiproj",
+      "Id": "931346f8-a106-4e04-b3c5-d5cfbba8a5f9"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "A001 - Ingestion & Extraction Agent/project.uiproj",
+      "Id": "95a4f97d-dc5b-4d0d-83c4-0af2eaded81f"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "A002 - Normalization Agent/project.uiproj",
+      "Id": "1fc6475b-36c4-44f0-be5b-2d18b5c0a189"
+    },
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "EscalationApp/project.uiproj",
+      "Id": "a61b5c61-a6f1-4c51-8506-07cc7286680d"
+    },
+    {
+      "Type": "ProcessOrchestration",
+      "ProjectRelativePath": "Maestro BPMN/project.uiproj",
+      "Id": "8e4dbb5d-145c-45f2-bf69-2909457e49d3"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "A003 - Multi-reference Matching Agent/project.uiproj",
+      "Id": "c4492438-09ca-45c2-8ec6-58991dc80776"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "A004 - Deduction & Short-pay Classification Agent/project.uiproj",
+      "Id": "fb864c62-4a64-4136-be59-fd30b1650a95"
+    }
+  ],
+  "AutomationHubIdeaUrl": null
+}

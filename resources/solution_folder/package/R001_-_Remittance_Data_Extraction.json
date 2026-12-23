@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "R001 - Remittance Data Extraction",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "b4ebe4da-ecba-4105-86bb-e70b056f318e",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "R001 - Remittance Data Extraction",
+      "description": null
+    },
+    "locks": [],
+    "key": "b95c5f05-b97a-45af-a986-69db2ddf959a"
+  }
+}

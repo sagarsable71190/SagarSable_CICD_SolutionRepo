@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "A001 - Ingestion \u0026 Extraction Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "95a4f97d-dc5b-4d0d-83c4-0af2eaded81f",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "A001 - Ingestion \u0026 Extraction Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "8e95e319-f4f8-4e99-a5ab-3dbce49cc893"
+  }
+}

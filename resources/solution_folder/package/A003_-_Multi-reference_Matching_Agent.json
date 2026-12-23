@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "A003 - Multi-reference Matching Agent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "c4492438-09ca-45c2-8ec6-58991dc80776",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "A003 - Multi-reference Matching Agent",
+      "description": null
+    },
+    "locks": [],
+    "key": "aa46cee2-37b5-49a6-8ddc-1e46e90fa12b"
+  }
+}

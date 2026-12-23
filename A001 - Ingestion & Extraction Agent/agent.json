@@ -1,0 +1,182 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "sourceType": {
+        "type": "string"
+      },
+      "documentContent": {
+        "type": "string"
+      },
+      "bankStatementContent": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "sourceType",
+      "documentContent",
+      "bankStatementContent"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "documentType": {
+        "type": "string"
+      },
+      "payerName": {
+        "type": "string"
+      },
+      "customerAccountRaw": {
+        "type": "string"
+      },
+      "paymentReference": {
+        "type": "string"
+      },
+      "paymentDateRaw": {
+        "type": "string"
+      },
+      "totalPaidRaw": {
+        "type": "string"
+      },
+      "currency": {
+        "type": "string"
+      },
+      "remittanceNotes": {
+        "type": "string"
+      },
+      "invoiceLines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceRef": {
+              "type": "string"
+            },
+            "invoiceDateRaw": {
+              "type": "string"
+            },
+            "grossAmountRaw": {
+              "type": "string"
+            },
+            "deductionRaw": {
+              "type": "string"
+            },
+            "netPaidRaw": {
+              "type": "string"
+            },
+            "remark": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "invoiceRef",
+            "invoiceDateRaw",
+            "grossAmountRaw",
+            "deductionRaw",
+            "netPaidRaw",
+            "remark"
+          ]
+        }
+      },
+      "bankCreditFound": {
+        "type": "boolean"
+      },
+      "bankReference": {
+        "type": "string"
+      },
+      "bankDateRaw": {
+        "type": "string"
+      },
+      "bankAmountRaw": {
+        "type": "string"
+      },
+      "bankDescription": {
+        "type": "string"
+      },
+      "extractionConfidence": {
+        "type": "number"
+      },
+      "extractionIssues": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "documentType",
+      "payerName",
+      "customerAccountRaw",
+      "paymentReference",
+      "paymentDateRaw",
+      "totalPaidRaw",
+      "currency",
+      "remittanceNotes",
+      "invoiceLines",
+      "bankCreditFound",
+      "bankReference",
+      "bankDateRaw",
+      "bankAmountRaw",
+      "bankDescription",
+      "extractionConfidence",
+      "extractionIssues"
+    ]
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "de957fa0-ca79-441d-b521-271e02ef115d",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the Ingestion & Extraction Agent in an Accounts Receivable cash application process.\r\n\r\nYou receive:\r\n1. sourceType: REMITTANCE_PDF or EDI_820\r\n2. documentContent: the text of a customer remittance advice, or a raw ANSI X12 EDI 820 file\r\n3. bankStatementContent: a Wells Fargo bank statement in CSV format\r\n\r\nYour tasks:\r\nA. Extract the payment and remittance data from documentContent.\r\nB. Find the ONE bank statement line that funds this payment: match on Customer Reference = payment\r\n   reference first, then on amount + date + payer name. Ignore fees and debits.\r\nC. Return the values exactly as they appear in the source (raw strings). Do not convert,\r\n   calculate or reformat. Normalization is done by the next agent.\r\n\r\nEDI 820 rules:\r\n- BPR02 = total paid amount, BPR16 = payment date (CCYYMMDD)\r\n- TRN02 = payment reference\r\n- REF*CR = customer account\r\n- N1*PR = payer name\r\n- RMR*IV = one invoice line: RMR02 = invoice number, RMR04 = net paid, RMR05 = gross amount\r\n- DTM*003 after RMR = invoice date\r\n- The EDI file has no free-text notes: set remittanceNotes to the RMR content in readable form.\r\n\r\nGeneral rules:\r\n- If the remittance lists invoices without amounts, still create one invoiceLines entry per invoice\r\n  and leave the missing amounts as empty strings. Never invent amounts.\r\n- Put any free-text explanation of deductions, discounts or short-payments into remittanceNotes,\r\n  word for word.\r\n- If no bank line matches, set bankCreditFound = false and leave the bank fields empty.\r\n- extractionConfidence: 0.9-1.0 if all key fields are clearly present, 0.6-0.89 if some are missing\r\n  or ambiguous, below 0.6 if the document is not a remittance.\r\n- extractionIssues: a short list of missing or ambiguous items, or \"none\".\r\n- Return only the output schema.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are the Ingestion & Extraction Agent in an Accounts Receivable cash application process.\r\n\r\nYou receive:\r\n1. sourceType: REMITTANCE_PDF or EDI_820\r\n2. documentContent: the text of a customer remittance advice, or a raw ANSI X12 EDI 820 file\r\n3. bankStatementContent: a Wells Fargo bank statement in CSV format\r\n\r\nYour tasks:\r\nA. Extract the payment and remittance data from documentContent.\r\nB. Find the ONE bank statement line that funds this payment: match on Customer Reference = payment\r\n   reference first, then on amount + date + payer name. Ignore fees and debits.\r\nC. Return the values exactly as they appear in the source (raw strings). Do not convert,\r\n   calculate or reformat. Normalization is done by the next agent.\r\n\r\nEDI 820 rules:\r\n- BPR02 = total paid amount, BPR16 = payment date (CCYYMMDD)\r\n- TRN02 = payment reference\r\n- REF*CR = customer account\r\n- N1*PR = payer name\r\n- RMR*IV = one invoice line: RMR02 = invoice number, RMR04 = net paid, RMR05 = gross amount\r\n- DTM*003 after RMR = invoice date\r\n- The EDI file has no free-text notes: set remittanceNotes to the RMR content in readable form.\r\n\r\nGeneral rules:\r\n- If the remittance lists invoices without amounts, still create one invoiceLines entry per invoice\r\n  and leave the missing amounts as empty strings. Never invent amounts.\r\n- Put any free-text explanation of deductions, discounts or short-payments into remittanceNotes,\r\n  word for word.\r\n- If no bank line matches, set bankCreditFound = false and leave the bank fields empty.\r\n- extractionConfidence: 0.9-1.0 if all key fields are clearly present, 0.6-0.89 if some are missing\r\n  or ambiguous, below 0.6 if the document is not a remittance.\r\n- extractionIssues: a short list of missing or ambiguous items, or \"none\".\r\n- Return only the output schema."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Source type:  {{input.sourceType}}\r\n\r\nRemittance document:\r\n {{input.documentContent}}\r\n\r\nBank statement:\r\n {{input.bankStatementContent}}",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Source type:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.sourceType"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nRemittance document:\r\n "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.documentContent"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nBank statement:\r\n "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankStatementContent"
+        }
+      ]
+    }
+  ]
+}

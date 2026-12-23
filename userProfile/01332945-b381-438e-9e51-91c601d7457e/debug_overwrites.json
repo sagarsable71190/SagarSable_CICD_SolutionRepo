@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "tenants": [
+    {
+      "tenantKey": "6c38dfda-d997-4847-aacc-7c0db1bd39ac",
+      "resources": [
+        {
+          "solutionResourceKey": "2181ca9b-dcce-40c8-82b1-68bc941fb7a3",
+          "reprovisioningIndex": 0,
+          "overwrite": {
+            "resourceKey": "2181ca9b-dcce-40c8-82b1-68bc941fb7a3",
+            "resourceName": "SB_CashAppDemo",
+            "folderKey": "5f2a6e31-634e-4448-9c76-0acb1532fc34",
+            "folderFullyQualifiedName": "CashAppDemo",
+            "folderPath": "5f2a6e31-634e-4448-9c76-0acb1532fc34",
+            "type": "Reference",
+            "kind": "bucket"
+          }
+        }
+      ]
+    }
+  ]
+}

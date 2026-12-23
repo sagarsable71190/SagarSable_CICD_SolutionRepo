@@ -1,0 +1,185 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "d597075c-fb92-4710-9c00-0cc63556a060",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "9e01f73a-dc84-4aab-af9d-19bc1ac36ffe"
+  ],
+  "evaluations": [
+    {
+      "id": "5b6c3e60-8572-47bc-a951-3727e3ec65f9",
+      "name": "Debug Run 19/10/2026, 11:52:49 pm",
+      "inputs": {
+        "documentType": "REMITTANCE_PDF",
+        "payerName": "Initech Supply LLC",
+        "customerAccountRaw": "C-300",
+        "paymentReference": "PMT-1003",
+        "paymentDateRaw": "2026-10-14",
+        "totalPaidRaw": "USD 21,400.00",
+        "currency": "USD",
+        "remittanceNotes": "Payment for Inv 90020, 90021.",
+        "invoiceLines": [
+          {
+            "invoiceRef": "90020",
+            "invoiceDateRaw": "2026-09-15",
+            "grossAmountRaw": "",
+            "deductionRaw": "",
+            "netPaidRaw": "",
+            "remark": "Inv 90020, 90021"
+          },
+          {
+            "invoiceRef": "90021",
+            "invoiceDateRaw": "2026-09-18",
+            "grossAmountRaw": "",
+            "deductionRaw": "",
+            "netPaidRaw": "",
+            "remark": ""
+          }
+        ],
+        "bankCreditFound": true,
+        "bankReference": "WF26101400219",
+        "bankDateRaw": "2026-10-14",
+        "bankAmountRaw": "21400.00",
+        "bankDescription": "INITECH SUPPLY LLC CCD",
+        "extractionConfidence": 0.85,
+        "extractionIssues": "Invoice-level amounts missing"
+      },
+      "expectedOutput": {
+        "paymentId": "PMT-1003",
+        "customerId": "C-300",
+        "customerName": "Initech Supply LLC",
+        "paymentAmount": 21400,
+        "paymentDate": "2026-10-14",
+        "currency": "USD",
+        "remittanceNotes": "Payment for Inv 90020, 90021.",
+        "remittedInvoices": [
+          {
+            "invoiceNumber": "90020",
+            "invoiceDate": "2026-09-15",
+            "grossAmount": 0,
+            "deductionAmount": 0,
+            "netPaidAmount": 0,
+            "amountsMissing": true,
+            "remark": "Inv 90020, 90021"
+          },
+          {
+            "invoiceNumber": "90021",
+            "invoiceDate": "2026-09-18",
+            "grossAmount": 0,
+            "deductionAmount": 0,
+            "netPaidAmount": 0,
+            "amountsMissing": true,
+            "remark": ""
+          }
+        ],
+        "remittanceLineTotal": 0,
+        "bankReference": "WF26101400219",
+        "bankAmount": 21400,
+        "bankAmountMatches": false,
+        "normalizationStatus": "WARNING",
+        "normalizationIssues": "Invoice-level amounts missing; bank amount does not match remittance total paid.",
+        "dataQualityScore": 0.65
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "d597075c-fb92-4710-9c00-0cc63556a060",
+      "createdAt": "2026-10-19T18:22:49.617Z",
+      "updatedAt": "2026-10-19T18:22:49.617Z",
+      "source": "firstSuccessfulRun"
+    },
+    {
+      "id": "dac3990d-026f-4ef2-919b-548af78a55bd",
+      "name": "From Agent run - A002 - Normalization Agent",
+      "inputs": {
+        "documentType": "REMITTANCE_PDF",
+        "payerName": "Initech Supply LLC",
+        "customerAccountRaw": "C-300",
+        "paymentReference": "PMT-1003",
+        "paymentDateRaw": "2026-10-14",
+        "totalPaidRaw": "USD 21,400.00",
+        "currency": "USD",
+        "remittanceNotes": "Payment for Inv 90020, 90021.",
+        "invoiceLines": [
+          {
+            "invoiceRef": "90020",
+            "invoiceDateRaw": "2026-09-15",
+            "grossAmountRaw": "",
+            "deductionRaw": "",
+            "netPaidRaw": "",
+            "remark": "Inv 90020, 90021"
+          },
+          {
+            "invoiceRef": "90021",
+            "invoiceDateRaw": "2026-09-18",
+            "grossAmountRaw": "",
+            "deductionRaw": "",
+            "netPaidRaw": "",
+            "remark": ""
+          }
+        ],
+        "bankCreditFound": true,
+        "bankReference": "WF26101400219",
+        "bankDateRaw": "2026-10-14",
+        "bankAmountRaw": "21400.00",
+        "bankDescription": "INITECH SUPPLY LLC CCD",
+        "extractionConfidence": 0.85,
+        "extractionIssues": "Invoice-level amounts missing"
+      },
+      "expectedOutput": {
+        "paymentId": "PMT-1003",
+        "customerId": "C-300",
+        "customerName": "Initech Supply LLC",
+        "paymentAmount": 21400,
+        "paymentDate": "2026-10-14",
+        "currency": "USD",
+        "remittanceNotes": "Payment for Inv 90020, 90021.",
+        "remittedInvoices": [
+          {
+            "invoiceNumber": "90020",
+            "invoiceDate": "2026-09-15",
+            "grossAmount": 0,
+            "deductionAmount": 0,
+            "netPaidAmount": 0,
+            "amountsMissing": true,
+            "remark": "Inv 90020, 90021"
+          },
+          {
+            "invoiceNumber": "90021",
+            "invoiceDate": "2026-09-18",
+            "grossAmount": 0,
+            "deductionAmount": 0,
+            "netPaidAmount": 0,
+            "amountsMissing": true,
+            "remark": ""
+          }
+        ],
+        "remittanceLineTotal": 0,
+        "bankReference": "WF26101400219",
+        "bankAmount": 21400,
+        "bankAmountMatches": false,
+        "normalizationStatus": "WARNING",
+        "normalizationIssues": "Invoice-level amounts missing; bank amount does not match remittance total paid.",
+        "dataQualityScore": 0.65
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "d597075c-fb92-4710-9c00-0cc63556a060",
+      "createdAt": "2026-10-19T18:23:44.952Z",
+      "updatedAt": "2026-10-19T18:23:44.952Z",
+      "source": "debugRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-10-05T13:34:49.382Z",
+  "updatedAt": "2026-10-19T18:23:44.952Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

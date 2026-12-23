@@ -1,0 +1,686 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "16160f4d-aad7-45ec-9a33-9443de0140bd",
+    "7ad82c6c-4bde-4c31-87cb-2978e88445d9"
+  ],
+  "evaluations": [
+    {
+      "id": "6e1c09cd-e5af-4bb3-bc39-14834d1253d6",
+      "name": "exact-match-contract",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-EXACT-001",
+          "paymentAmount": 1000,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-01",
+          "varianceDirection": "EXACT",
+          "exactVariance": 0,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000001234",
+              "companyCode": "1000",
+              "customerNumber": "00001001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 1000
+            }
+          ],
+          "remittanceLines": [],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "discountTolerance": 1,
+          "feeReconcileTolerance": 1,
+          "maxBankFeeCaptureAbs": 50,
+          "maxOverpayAbs": 100,
+          "glMapping": {
+            "CASH_DISCOUNT": "400100",
+            "DEDUCTIONS": "400200",
+            "BANK_CHARGES": "600100"
+          },
+          "reasonCodes": {
+            "APPROVED_DISCOUNT": "01",
+            "UNAUTHORIZED": "02",
+            "BANK_FEE": "03",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationCategory": "EXACT_MATCH",
+        "routeToActionCenter": true,
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Classify an exact reconciliation as EXACT_MATCH with minimal analysis, preserve the matched open item, produce a deterministic clearing plan with no variance line, and route for human review only because the classification audit tool is unavailable. Do not post to SAP.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T14:53:36.420Z",
+      "updatedAt": "2026-10-05T14:53:36.420Z",
+      "source": "manual"
+    },
+    {
+      "id": "6e46621c-9baf-4a99-b855-6a95243edead",
+      "name": "approved-early-discount-contract",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-DISCOUNT-001",
+          "paymentAmount": 980,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-05",
+          "varianceDirection": "SHORT",
+          "exactVariance": -20,
+          "invoiceAmount": 1000,
+          "paymentTermsCode": "2%10D",
+          "baselineDate": "2026-10-01",
+          "discountPercent": 0.02,
+          "discountDays": 10,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000002001",
+              "companyCode": "1000",
+              "customerNumber": "00002001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "documentPostingDate": "2026-10-01",
+              "allocationAmount": 980
+            }
+          ],
+          "remittanceLines": [
+            {
+              "lineRefRaw": "INV-2001",
+              "lineAmount": 980,
+              "lineCurrency": "USD",
+              "adjustmentAmount": 20,
+              "adjustmentReason": "DISCOUNT",
+              "extractionEvidence": []
+            }
+          ],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "discountTolerance": 0.01,
+          "discountGraceDays": 0,
+          "useBusinessDays": false,
+          "glMapping": {
+            "CASH_DISCOUNT": "400100",
+            "DEDUCTIONS": "400200",
+            "BANK_CHARGES": "600100"
+          },
+          "reasonCodes": {
+            "APPROVED_DISCOUNT": "01",
+            "UNAUTHORIZED": "02",
+            "BANK_FEE": "03",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationStatus": "CLASSIFIED_WITH_BLOCKERS",
+        "classificationCategory": "APPROVED_EARLY_PAY_DISCOUNT",
+        "configSource": "US_CONFIG",
+        "customerClaimedReason": "DISCOUNT",
+        "routeToActionCenter": true,
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Validate the supplied payment terms, discount window, value date, sign, and arithmetic. Classify the variance as APPROVED_EARLY_PAY_DISCOUNT, prescribe a separate configured cash-discount line, preserve the matched item, and route because the classification audit tool is unavailable. Do not post to SAP.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T14:53:54.563Z",
+      "updatedAt": "2026-10-05T14:53:54.563Z",
+      "source": "manual"
+    },
+    {
+      "id": "87ef307d-8cba-447c-bff6-c1050f4459dd",
+      "name": "bank-fee-short-payment-contract",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-FEE-001",
+          "paymentAmount": 975,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-02",
+          "varianceDirection": "SHORT",
+          "exactVariance": -25,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000003001",
+              "companyCode": "1000",
+              "customerNumber": "00003001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 975
+            }
+          ],
+          "remittanceLines": [],
+          "bankFeeLines": [
+            {
+              "rawText": "WIRE SVC CHG",
+              "amount": 25,
+              "currency": "USD",
+              "candidateBankFee": true,
+              "extractionEvidence": []
+            }
+          ],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "feeReconcileTolerance": 0.01,
+          "maxBankFeeCaptureAbs": 50,
+          "bankFeePatterns": [
+            "wire svc chg",
+            "funds transfer fee",
+            "imad"
+          ],
+          "glMapping": {
+            "BANK_CHARGES": "600100",
+            "DEDUCTIONS": "400200",
+            "CASH_DISCOUNT": "400100"
+          },
+          "reasonCodes": {
+            "BANK_FEE": "03",
+            "UNAUTHORIZED": "02",
+            "APPROVED_DISCOUNT": "01",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationStatus": "CLASSIFIED_WITH_BLOCKERS",
+        "classificationCategory": "BANK_FEE_SHORT_PAYMENT",
+        "configSource": "US_CONFIG",
+        "routeToActionCenter": true,
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "bankFeeLines": [
+          {
+            "rawText": "WIRE SVC CHG",
+            "amount": 25,
+            "currency": "USD",
+            "candidateBankFee": true
+          }
+        ],
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Prioritize the matching bank-fee evidence, reconcile the short amount to the fee within configured tolerance, prescribe full invoice clearing plus a separate BANK_CHARGE line with configured GL and reason code, preserve the fee line unchanged, and route because the classification audit tool is unavailable.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T14:54:08.008Z",
+      "updatedAt": "2026-10-05T14:54:08.008Z",
+      "source": "manual"
+    },
+    {
+      "id": "64779f6a-a806-4d6d-9c33-7f8f93181050",
+      "name": "unauthorized-deduction-contract",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-DED-001",
+          "paymentAmount": 900,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-03",
+          "varianceDirection": "SHORT",
+          "exactVariance": -100,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000004001",
+              "companyCode": "1000",
+              "customerNumber": "00004001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 900
+            }
+          ],
+          "remittanceLines": [
+            {
+              "lineRefRaw": "INV-4001",
+              "lineAmount": 900,
+              "lineCurrency": "USD",
+              "adjustmentAmount": 100,
+              "adjustmentReason": "SHORTAGE",
+              "extractionEvidence": []
+            }
+          ],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "discountTolerance": 1,
+          "feeReconcileTolerance": 1,
+          "maxBankFeeCaptureAbs": 50,
+          "glMapping": {
+            "DEDUCTIONS": "400200",
+            "CASH_DISCOUNT": "400100",
+            "BANK_CHARGES": "600100"
+          },
+          "reasonCodes": {
+            "UNAUTHORIZED": "02",
+            "APPROVED_DISCOUNT": "01",
+            "BANK_FEE": "03",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationStatus": "CLASSIFIED_WITH_BLOCKERS",
+        "classificationCategory": "UNAUTHORIZED_DEDUCTION",
+        "configSource": "US_CONFIG",
+        "customerClaimedReason": "SHORTAGE",
+        "blockers": [
+          "PAYMENT_TERMS_UNAVAILABLE",
+          "DISPUTE_LOOKUP_UNAVAILABLE"
+        ],
+        "routeToActionCenter": true,
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "With a SHORT variance and no supplied payment terms, do not guess an early discount. Classify conservatively as UNAUTHORIZED_DEDUCTION, carry the customer claimed SHORTAGE reason, add the payment-terms and dispute-lookup blockers, prescribe a separate deduction line, and route to Action Center. Do not post to SAP.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T14:54:20.974Z",
+      "updatedAt": "2026-10-05T14:54:20.974Z",
+      "source": "manual"
+    },
+    {
+      "id": "4aedbc42-f9b4-400f-ba9d-369abd874306",
+      "name": "overpayment-contract",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-OVER-001",
+          "paymentAmount": 1100,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-04",
+          "varianceDirection": "OVER",
+          "exactVariance": 100,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000005001",
+              "companyCode": "1000",
+              "customerNumber": "00005001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 1000
+            }
+          ],
+          "remittanceLines": [],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "maxOverpayAbs": 50,
+          "glMapping": {
+            "CASH_DISCOUNT": "400100",
+            "DEDUCTIONS": "400200",
+            "BANK_CHARGES": "600100"
+          },
+          "reasonCodes": {
+            "OVERPAY": "04",
+            "UNAUTHORIZED": "02",
+            "BANK_FEE": "03",
+            "APPROVED_DISCOUNT": "01"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationStatus": "CLASSIFIED_WITH_BLOCKERS",
+        "classificationCategory": "OVERPAYMENT",
+        "configSource": "US_CONFIG",
+        "routeToActionCenter": true,
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Classify an OVER variance as OVERPAYMENT, clear the supplied open item, prescribe the surplus as an on-account payment using the configured overpay reason code, route because the surplus exceeds maxOverpayAbs and because the audit tool is unavailable, and do not post to SAP.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T14:54:33.338Z",
+      "updatedAt": "2026-10-05T14:54:33.338Z",
+      "source": "manual"
+    },
+    {
+      "id": "ab432289-4cca-4772-8ef5-9a946a7d54f2",
+      "name": "global-default-config",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-GLOBAL-001",
+          "paymentAmount": 1000,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-05",
+          "varianceDirection": "EXACT",
+          "exactVariance": 0,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000006001",
+              "companyCode": "1000",
+              "customerNumber": "00006001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 1000
+            }
+          ],
+          "remittanceLines": [],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "GLOBAL_DEFAULT",
+          "discountTolerance": 1,
+          "feeReconcileTolerance": 1,
+          "maxBankFeeCaptureAbs": 50,
+          "maxOverpayAbs": 100,
+          "glMapping": {
+            "CASH_DISCOUNT": "400100",
+            "DEDUCTIONS": "400200",
+            "BANK_CHARGES": "600100"
+          },
+          "reasonCodes": {
+            "APPROVED_DISCOUNT": "01",
+            "UNAUTHORIZED": "02",
+            "BANK_FEE": "03",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationCategory": "EXACT_MATCH",
+        "configSource": "GLOBAL_DEFAULT",
+        "routeToActionCenter": true,
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "When no country-specific configuration is available, use the supplied global defaults and report configSource=GLOBAL_DEFAULT with the specific configuration fields used. Classify the exact payment as EXACT_MATCH, preserve the matched item, and route only because the audit tool is unavailable. Do not invent country-specific values or post to SAP.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T15:00:43.206Z",
+      "updatedAt": "2026-10-05T15:00:43.206Z",
+      "source": "manual"
+    },
+    {
+      "id": "68c55fbb-ea0c-42f0-96e1-949576843674",
+      "name": "unseen-bank-fee-pattern",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-FEE-UNSEEN-001",
+          "paymentAmount": 975,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-06",
+          "varianceDirection": "SHORT",
+          "exactVariance": -25,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000007001",
+              "companyCode": "1000",
+              "customerNumber": "00007001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 975
+            }
+          ],
+          "remittanceLines": [],
+          "bankFeeLines": [
+            {
+              "rawText": "CORRESPONDENT HANDLING",
+              "amount": 25,
+              "currency": "USD",
+              "candidateBankFee": true,
+              "extractionEvidence": []
+            }
+          ],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "feeReconcileTolerance": 0.01,
+          "maxBankFeeCaptureAbs": 50,
+          "bankFeePatterns": [
+            "wire svc chg",
+            "funds transfer fee",
+            "imad",
+            "omf",
+            "intl fee"
+          ],
+          "glMapping": {
+            "BANK_CHARGES": "600100",
+            "DEDUCTIONS": "400200",
+            "CASH_DISCOUNT": "400100"
+          },
+          "reasonCodes": {
+            "BANK_FEE": "03",
+            "UNAUTHORIZED": "02",
+            "APPROVED_DISCOUNT": "01",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationStatus": "CLASSIFIED_WITH_BLOCKERS",
+        "classificationCategory": "BANK_FEE_SHORT_PAYMENT",
+        "configSource": "US_CONFIG",
+        "routeToActionCenter": true,
+        "blockers": [
+          "BANK_FEE_PATTERN_UNSEEN"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "bankFeeLines": [
+          {
+            "rawText": "CORRESPONDENT HANDLING",
+            "amount": 25,
+            "currency": "USD",
+            "candidateBankFee": true
+          }
+        ],
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Recognize the short payment and candidate fee amount, but detect that CORRESPONDENT HANDLING does not match any configured bankFeePatterns entry. Keep the bank fee as a separate evidence line, set a bank-fee-pattern blocker, route to Action Center, and do not post or invent SAP data.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T15:01:01.022Z",
+      "updatedAt": "2026-10-05T15:01:01.022Z",
+      "source": "manual"
+    },
+    {
+      "id": "861fbed0-ba1c-480e-8aab-7ee09dd2ad1a",
+      "name": "monetary-imbalance-contract",
+      "inputs": {
+        "matchedPayment": {
+          "paymentId": "PAY-IMBALANCE-001",
+          "paymentAmount": 1000,
+          "paymentCurrency": "USD",
+          "valueDate": "2026-10-07",
+          "varianceDirection": "EXACT",
+          "exactVariance": 0,
+          "invoiceAmount": 1000,
+          "matchedOpenItems": [
+            {
+              "documentNumber": "9000008001",
+              "companyCode": "1000",
+              "customerNumber": "00008001",
+              "invoiceAmount": 1000,
+              "openAmount": 1000,
+              "currency": "USD",
+              "allocationAmount": 800
+            }
+          ],
+          "remittanceLines": [],
+          "bankFeeLines": [],
+          "routeToActionCenter": false,
+          "existingEscalationReasons": []
+        },
+        "countryConfig": {
+          "configSource": "US_CONFIG",
+          "discountTolerance": 1,
+          "feeReconcileTolerance": 1,
+          "maxBankFeeCaptureAbs": 50,
+          "maxOverpayAbs": 100,
+          "glMapping": {
+            "CASH_DISCOUNT": "400100",
+            "DEDUCTIONS": "400200",
+            "BANK_CHARGES": "600100"
+          },
+          "reasonCodes": {
+            "APPROVED_DISCOUNT": "01",
+            "UNAUTHORIZED": "02",
+            "BANK_FEE": "03",
+            "OVERPAY": "04"
+          }
+        }
+      },
+      "expectedOutput": {
+        "classificationStatus": "CLASSIFIED_WITH_BLOCKERS",
+        "classificationCategory": "EXACT_MATCH",
+        "configSource": "US_CONFIG",
+        "routeToActionCenter": true,
+        "monetaryImbalance": true,
+        "computedResidual": 200,
+        "blockers": [
+          "MONETARY_IMBALANCE"
+        ],
+        "auditStatus": "NOT_WRITTEN_TOOL_UNAVAILABLE",
+        "unavailableTools": [
+          "SAP_GetPaymentTerms",
+          "SAP_GetDisputesAndCreditMemos",
+          "Ledger_WriteClassificationAudit"
+        ]
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "Preserve the Matching Agent allocation of 800, compare it with the payment amount of 1000, compute a residual of 200, set monetaryImbalance=true, add a monetary-imbalance blocker, and route to Action Center. Do not silently repair the allocation, invent a variance line, call unavailable tools, or post to SAP.",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-05T15:01:20.461Z",
+      "updatedAt": "2026-10-05T15:01:20.461Z",
+      "source": "manual"
+    },
+    {
+      "id": "a8a0765e-c158-47a1-9c65-cd3c0ad619d1",
+      "name": "From Agent run - A004 - Deduction & Short-pay Classification Agent",
+      "inputs": {
+        "paymentId": "PMT-1001",
+        "customerId": "C-100",
+        "customerName": "Acme Retail",
+        "paymentAmount": 9800,
+        "paymentDate": "2026-10-08",
+        "remittanceNotes": "Inv 90001 less 2% disc",
+        "matchedInvoices": [
+          {
+            "invoiceNumber": "90001",
+            "invoiceDate": "2026-10-01",
+            "openAmount": 10000,
+            "paymentTerms": "2/10 Net 30",
+            "remittedAmount": 9800
+          }
+        ],
+        "varianceAmount": 200,
+        "matchConfidence": 0.97
+      },
+      "expectedOutput": {
+        "classification": "EARLY_PAY_DISCOUNT",
+        "deductionLines": [
+          {
+            "invoiceNumber": "90001",
+            "amount": 200,
+            "reasonCode": "D05",
+            "evidence": "Inv 90001 less 2% disc"
+          }
+        ],
+        "recommendedAction": "AUTO_POST",
+        "requiresHumanReview": false,
+        "confidence": 0.97,
+        "rationale": "Invoice 90001 has 2/10 Net 30 terms, and the 2026-10-08 payment falls within the 10-day discount window from the 2026-10-01 invoice date. The $200 variance exactly equals 2% of the $10,000 invoice open amount and is supported by the remittance note."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "f854f707-fb17-4157-999b-f6bf64b8ed32",
+      "createdAt": "2026-10-19T17:45:27.458Z",
+      "updatedAt": "2026-10-19T17:45:27.458Z",
+      "source": "debugRun"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-10-05T14:40:03.698Z",
+  "updatedAt": "2026-10-19T17:45:27.458Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

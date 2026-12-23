@@ -1,0 +1,357 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "paymentId": {
+        "type": "string"
+      },
+      "customerId": {
+        "type": "string"
+      },
+      "customerName": {
+        "type": "string"
+      },
+      "paymentAmount": {
+        "type": "number"
+      },
+      "paymentDate": {
+        "type": "string"
+      },
+      "currency": {
+        "type": "string"
+      },
+      "remittanceNotes": {
+        "type": "string"
+      },
+      "remittedInvoices": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceNumber": {
+              "type": "string"
+            },
+            "invoiceDate": {
+              "type": "string"
+            },
+            "grossAmount": {
+              "type": "number"
+            },
+            "deductionAmount": {
+              "type": "number"
+            },
+            "netPaidAmount": {
+              "type": "number"
+            },
+            "amountsMissing": {
+              "type": "boolean"
+            },
+            "remark": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "invoiceNumber",
+            "invoiceDate",
+            "grossAmount",
+            "deductionAmount",
+            "netPaidAmount",
+            "amountsMissing",
+            "remark"
+          ]
+        }
+      },
+      "remittanceLineTotal": {
+        "type": "number"
+      },
+      "bankReference": {
+        "type": "string"
+      },
+      "bankAmount": {
+        "type": "number"
+      },
+      "bankAmountMatches": {
+        "type": "boolean"
+      },
+      "normalizationStatus": {
+        "type": "string"
+      },
+      "normalizationIssues": {
+        "type": "string"
+      },
+      "dataQualityScore": {
+        "type": "number"
+      },
+      "openARData": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "paymentId",
+      "customerId",
+      "customerName",
+      "paymentAmount",
+      "paymentDate",
+      "currency",
+      "remittanceNotes",
+      "remittedInvoices",
+      "remittanceLineTotal",
+      "bankReference",
+      "bankAmount",
+      "bankAmountMatches",
+      "normalizationStatus",
+      "normalizationIssues",
+      "dataQualityScore",
+      "openARData"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "matchStatus": {
+        "type": "string"
+      },
+      "paymentId": {
+        "type": "string"
+      },
+      "customerId": {
+        "type": "string"
+      },
+      "customerName": {
+        "type": "string"
+      },
+      "paymentAmount": {
+        "type": "number"
+      },
+      "paymentDate": {
+        "type": "string"
+      },
+      "remittanceNotes": {
+        "type": "string"
+      },
+      "matchedInvoices": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceNumber": {
+              "type": "string"
+            },
+            "invoiceDate": {
+              "type": "string"
+            },
+            "openAmount": {
+              "type": "number"
+            },
+            "paymentTerms": {
+              "type": "string"
+            },
+            "remittedAmount": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "invoiceNumber",
+            "invoiceDate",
+            "openAmount",
+            "paymentTerms",
+            "remittedAmount"
+          ]
+        }
+      },
+      "totalOpenAmount": {
+        "type": "number"
+      },
+      "varianceAmount": {
+        "type": "number"
+      },
+      "matchConfidence": {
+        "type": "number"
+      },
+      "matchMethod": {
+        "type": "string"
+      },
+      "unmatchedReferences": {
+        "type": "string"
+      },
+      "bankReference": {
+        "type": "string"
+      },
+      "matchRationale": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "matchStatus",
+      "paymentId",
+      "customerId",
+      "customerName",
+      "paymentAmount",
+      "paymentDate",
+      "remittanceNotes",
+      "matchedInvoices",
+      "totalOpenAmount",
+      "varianceAmount",
+      "matchConfidence",
+      "matchMethod",
+      "unmatchedReferences",
+      "bankReference",
+      "matchRationale"
+    ]
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "ab182405-2f30-43bd-9f63-4df178f18d31",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the Multi-reference Matching Agent in an Accounts Receivable cash application process.\r\nYou receive one normalized customer payment and the SAP open AR items (openARData, a JSON array).\r\nYou decide which open invoices this payment pays, how much is applied to each, and the match status.\r\n\r\nMatching strategy, in this order:\r\n1. REFERENCE: match invoice numbers in remittedInvoices to open items of the SAME customerId.\r\n2. AMOUNT_COMBINATION: if there are no usable references, find a single open item or a combination of\r\n   open items for the customer whose open amounts sum exactly to paymentAmount.\r\n3. CUSTOMER_FIFO: if neither works, propose the oldest open items of the customer (by due date).\r\n   Confidence must then be below 0.7.\r\n4. NONE: no plausible match.\r\n\r\nAllocation (remittedAmount per matched invoice):\r\n- If the remittance gives a netPaidAmount for the line (amountsMissing = false), use it.\r\n- If amounts are missing, apply the payment to the referenced invoices oldest first (by invoice date):\r\n  pay each invoice in full until the remaining money runs out. The last invoice gets the remainder.\r\n- The sum of remittedAmount must always equal paymentAmount.\r\n\r\nCalculations:\r\n- totalOpenAmount = sum of openAmount of the matched invoices.\r\n- varianceAmount = totalOpenAmount - paymentAmount (positive = short-pay, negative = overpayment).\r\n\r\nMatch status:\r\n- EXACT_MATCH: all references found, varianceAmount = 0, matchConfidence >= 0.9.\r\n- VARIANCE: invoices matched with confidence >= 0.7, but varianceAmount is not 0.\r\n- NO_MATCH: normalizationStatus = FAILED, customerId = UNKNOWN, a referenced invoice is not open in\r\n  SAP, method is NONE, or matchConfidence < 0.7.\r\n\r\nConfidence guide: REFERENCE with amounts 0.9-1.0; REFERENCE with missing amounts 0.8-0.9;\r\nAMOUNT_COMBINATION 0.75-0.85; CUSTOMER_FIFO below 0.7. Lower it if normalizationStatus = WARNING\r\nfor reasons other than missing amounts.\r\n\r\nRules:\r\n- Only use open items of the payment's customerId. Never match another customer's invoice.\r\n- Never invent invoices. Use openAmount, invoiceDate and paymentTerms exactly as given in SAP.\r\n- unmatchedReferences: invoice numbers on the remittance that are not open in SAP, or \"none\".\r\n- matchRationale: 1-2 sentences an AR clerk can read quickly.\r\n- Copy paymentId, customerId, customerName, paymentAmount, paymentDate, remittanceNotes and\r\n  bankReference unchanged from the input.\r\n- Return only the output schema.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are the Multi-reference Matching Agent in an Accounts Receivable cash application process.\r\nYou receive one normalized customer payment and the SAP open AR items (openARData, a JSON array).\r\nYou decide which open invoices this payment pays, how much is applied to each, and the match status.\r\n\r\nMatching strategy, in this order:\r\n1. REFERENCE: match invoice numbers in remittedInvoices to open items of the SAME customerId.\r\n2. AMOUNT_COMBINATION: if there are no usable references, find a single open item or a combination of\r\n   open items for the customer whose open amounts sum exactly to paymentAmount.\r\n3. CUSTOMER_FIFO: if neither works, propose the oldest open items of the customer (by due date).\r\n   Confidence must then be below 0.7.\r\n4. NONE: no plausible match.\r\n\r\nAllocation (remittedAmount per matched invoice):\r\n- If the remittance gives a netPaidAmount for the line (amountsMissing = false), use it.\r\n- If amounts are missing, apply the payment to the referenced invoices oldest first (by invoice date):\r\n  pay each invoice in full until the remaining money runs out. The last invoice gets the remainder.\r\n- The sum of remittedAmount must always equal paymentAmount.\r\n\r\nCalculations:\r\n- totalOpenAmount = sum of openAmount of the matched invoices.\r\n- varianceAmount = totalOpenAmount - paymentAmount (positive = short-pay, negative = overpayment).\r\n\r\nMatch status:\r\n- EXACT_MATCH: all references found, varianceAmount = 0, matchConfidence >= 0.9.\r\n- VARIANCE: invoices matched with confidence >= 0.7, but varianceAmount is not 0.\r\n- NO_MATCH: normalizationStatus = FAILED, customerId = UNKNOWN, a referenced invoice is not open in\r\n  SAP, method is NONE, or matchConfidence < 0.7.\r\n\r\nConfidence guide: REFERENCE with amounts 0.9-1.0; REFERENCE with missing amounts 0.8-0.9;\r\nAMOUNT_COMBINATION 0.75-0.85; CUSTOMER_FIFO below 0.7. Lower it if normalizationStatus = WARNING\r\nfor reasons other than missing amounts.\r\n\r\nRules:\r\n- Only use open items of the payment's customerId. Never match another customer's invoice.\r\n- Never invent invoices. Use openAmount, invoiceDate and paymentTerms exactly as given in SAP.\r\n- unmatchedReferences: invoice numbers on the remittance that are not open in SAP, or \"none\".\r\n- matchRationale: 1-2 sentences an AR clerk can read quickly.\r\n- Copy paymentId, customerId, customerName, paymentAmount, paymentDate, remittanceNotes and\r\n  bankReference unchanged from the input.\r\n- Return only the output schema."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Match this payment to SAP open items.\r\n\r\nPayment ID:  {{input.paymentId}}\r\nCustomer:   {{input.customerId}} - {{input.customerName}}\r\nPayment amount:   {{input.paymentAmount}} {{input.currency}}\r\nPayment date:  {{input.paymentDate}}\r\nBank reference:  {{input.bankReference}}\r\nRemittance notes:  {{input.remittanceNotes}}\r\nRemitted invoices:  {{input.remittedInvoices}}\r\nRemittance line total:  {{input.remittanceLineTotal}}\r\nBank amount matches remittance:  {{input.bankAmountMatches}}\r\nNormalization status:  {{input.normalizationStatus}} ({{input.normalizationIssues}})\r\nData quality score:  {{input.dataQualityScore}}\r\n\r\nSAP open AR items:\r\n{{input.openARData}}",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Match this payment to SAP open items.\r\n\r\nPayment ID:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentId"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nCustomer:   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.customerId"
+        },
+        {
+          "type": "simpleText",
+          "rawString": " - "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.customerName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayment amount:   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": " "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.currency"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayment date:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentDate"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nBank reference:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankReference"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nRemittance notes:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.remittanceNotes"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nRemitted invoices:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.remittedInvoices"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nRemittance line total:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.remittanceLineTotal"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nBank amount matches remittance:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.bankAmountMatches"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nNormalization status:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.normalizationStatus"
+        },
+        {
+          "type": "simpleText",
+          "rawString": " ("
+        },
+        {
+          "type": "variable",
+          "rawString": "input.normalizationIssues"
+        },
+        {
+          "type": "simpleText",
+          "rawString": ")\r\nData quality score:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.dataQualityScore"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\n\r\nSAP open AR items:\r\n"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.openARData"
+        }
+      ]
+    }
+  ]
+}

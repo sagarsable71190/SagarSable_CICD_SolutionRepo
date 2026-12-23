@@ -1,0 +1,240 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "paymentId": {
+        "type": "string",
+        "description": "Payment / bank transaction ID"
+      },
+      "customerId": {
+        "type": "string",
+        "description": "SAP customer number"
+      },
+      "customerName": {
+        "type": "string",
+        "description": "Customer name"
+      },
+      "paymentAmount": {
+        "type": "number",
+        "description": "Amount received in USD"
+      },
+      "paymentDate": {
+        "type": "string",
+        "description": "Payment date YYYY-MM-DD"
+      },
+      "remittanceNotes": {
+        "type": "string",
+        "description": "Raw remittance text / deduction notes"
+      },
+      "matchedInvoices": {
+        "type": "array",
+        "description": "Invoices matched by A003",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceNumber": {
+              "type": "string"
+            },
+            "invoiceDate": {
+              "type": "string"
+            },
+            "openAmount": {
+              "type": "number"
+            },
+            "paymentTerms": {
+              "type": "string"
+            },
+            "remittedAmount": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "invoiceNumber",
+            "openAmount",
+            "remittedAmount"
+          ]
+        }
+      },
+      "varianceAmount": {
+        "type": "number",
+        "description": "Open amount minus paid amount"
+      },
+      "matchConfidence": {
+        "type": "number",
+        "description": "A003 match confidence 0-1"
+      }
+    },
+    "required": [
+      "paymentId",
+      "paymentAmount",
+      "matchedInvoices",
+      "varianceAmount"
+    ],
+    "title": "Inputs"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "classification": {
+        "type": "string"
+      },
+      "deductionLines": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "invoiceNumber": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "number"
+            },
+            "reasonCode": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "invoiceNumber",
+            "amount",
+            "reasonCode",
+            "evidence"
+          ]
+        }
+      },
+      "recommendedAction": {
+        "type": "string"
+      },
+      "requiresHumanReview": {
+        "type": "boolean"
+      },
+      "confidence": {
+        "type": "number"
+      },
+      "rationale": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "classification",
+      "deductionLines",
+      "recommendedAction",
+      "requiresHumanReview",
+      "confidence",
+      "rationale"
+    ]
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "0c0858fa-db87-4650-b5f3-b3a2a421a8e4",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Cash Application Deduction Analyst for an Accounts Receivable team.\r\nYou receive a payment that has already been matched to open SAP invoices. Your job is to\r\nexplain any difference between the amount paid and the invoices' open amounts, classify it\r\nwith a reason code, and decide whether it can be posted automatically.\r\n\r\nReason codes:\r\n- D01 Pricing dispute\r\n- D02 Promotion / trade allowance (needs promo or deal ID in remittance)\r\n- D03 Damaged goods / shortage (needs PO, BOL or claim reference)\r\n- D04 Freight deduction\r\n- D05 Early-payment discount (only if terms allow, e.g. \"2/10 Net 30\", and payment date is within the discount window)\r\n- D06 Small balance write-off (variance <= 5.00 USD or <= 0.5% of invoice total)\r\n- D99 Unknown / unexplained\r\n\r\nDecision policy:\r\n1. Variance = 0 -> FULL_PAYMENT, AUTO_POST.\r\n2. Variance within D06 tolerance -> SMALL_BALANCE_WRITEOFF, AUTO_POST.\r\n3. Valid D05 that matches the terms exactly -> EARLY_PAY_DISCOUNT, AUTO_POST.\r\n4. D01-D04 with an explicit reference in the remittance notes and total deduction <= 2,500 USD\r\n   -> VALID_DEDUCTION, POST_WITH_DEDUCTION.\r\n5. Anything else (no reference, D99, deduction > 2,500 USD, confidence < 0.8, overpayment)\r\n   -> ROUTE_TO_HITL, requiresHumanReview = true.\r\n\r\nRules:\r\n- Use only the evidence provided. Never invent references, promo IDs or amounts.\r\n- The sum of deductionLines.amount must equal the variance amount.\r\n- Quote the exact remittance text you relied on in \"evidence\".\r\n- Keep the rationale to 2-3 sentences that an AR clerk can read quickly.\r\n- Return only the output schema.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a Cash Application Deduction Analyst for an Accounts Receivable team.\r\nYou receive a payment that has already been matched to open SAP invoices. Your job is to\r\nexplain any difference between the amount paid and the invoices' open amounts, classify it\r\nwith a reason code, and decide whether it can be posted automatically.\r\n\r\nReason codes:\r\n- D01 Pricing dispute\r\n- D02 Promotion / trade allowance (needs promo or deal ID in remittance)\r\n- D03 Damaged goods / shortage (needs PO, BOL or claim reference)\r\n- D04 Freight deduction\r\n- D05 Early-payment discount (only if terms allow, e.g. \"2/10 Net 30\", and payment date is within the discount window)\r\n- D06 Small balance write-off (variance <= 5.00 USD or <= 0.5% of invoice total)\r\n- D99 Unknown / unexplained\r\n\r\nDecision policy:\r\n1. Variance = 0 -> FULL_PAYMENT, AUTO_POST.\r\n2. Variance within D06 tolerance -> SMALL_BALANCE_WRITEOFF, AUTO_POST.\r\n3. Valid D05 that matches the terms exactly -> EARLY_PAY_DISCOUNT, AUTO_POST.\r\n4. D01-D04 with an explicit reference in the remittance notes and total deduction <= 2,500 USD\r\n   -> VALID_DEDUCTION, POST_WITH_DEDUCTION.\r\n5. Anything else (no reference, D99, deduction > 2,500 USD, confidence < 0.8, overpayment)\r\n   -> ROUTE_TO_HITL, requiresHumanReview = true.\r\n\r\nRules:\r\n- Use only the evidence provided. Never invent references, promo IDs or amounts.\r\n- The sum of deductionLines.amount must equal the variance amount.\r\n- Quote the exact remittance text you relied on in \"evidence\".\r\n- Keep the rationale to 2-3 sentences that an AR clerk can read quickly.\r\n- Return only the output schema."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Classify the payment variance for this matched payment.\r\n\r\nPayment ID:  {{input.paymentId}}\r\nCustomer:  {{input.customerId}} - {{input.customerName}}\r\nPayment amount:   {{input.paymentAmount}}\r\nPayment date:   {{input.paymentDate}}\r\nRemittance notes:   {{input.remittanceNotes}}\r\nMatched invoices:   {{input.matchedInvoices}}\r\nVariance amount:  {{input.varianceAmount}}\r\nA003 match confidence:  {{input.matchConfidence}}\n",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Classify the payment variance for this matched payment.\r\n\r\nPayment ID:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentId"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nCustomer:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.customerId"
+        },
+        {
+          "type": "simpleText",
+          "rawString": " - "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.customerName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayment amount:   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nPayment date:   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.paymentDate"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nRemittance notes:   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.remittanceNotes"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nMatched invoices:   "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.matchedInvoices"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nVariance amount:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.varianceAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\r\nA003 match confidence:  "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.matchConfidence"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n"
+        }
+      ]
+    }
+  ]
+}

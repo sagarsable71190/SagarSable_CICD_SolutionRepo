@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Process",
+  "Name": "R001 - Remittance Data Extraction",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}
